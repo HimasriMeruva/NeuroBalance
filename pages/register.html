@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – NeuroBalance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css"/><link rel="stylesheet" href="../css/animations.css"/><link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="auth-body">
+  <div id="loading-screen" class="loading-screen"><div class="loader-content"><div class="loader-logo"><div class="loader-icon"><i class="fas fa-brain"></i></div><span>NeuroBalance</span></div><div class="loader-bar"><div class="loader-fill"></div></div></div></div>
+  <div class="auth-bg"><div class="hero-orb orb-1"></div><div class="hero-orb orb-2"></div></div>
+
+  <div class="auth-container">
+    <div class="auth-left">
+      <a href="../index.html" class="nav-logo mb-32"><i class="fas fa-brain"></i><span>NeuroBalance</span></a>
+      <h1>Start your <span class="gradient-text">recovery journey</span></h1>
+      <p class="auth-subtitle">Join 50,000+ people who've taken back control of their digital lives.</p>
+      <div class="auth-perks">
+        <div class="perk-item"><i class="fas fa-check-circle"></i><span>Free AI-powered addiction assessment</span></div>
+        <div class="perk-item"><i class="fas fa-check-circle"></i><span>Personalized 21-day recovery plan</span></div>
+        <div class="perk-item"><i class="fas fa-check-circle"></i><span>24/7 NeuroBot wellness assistant</span></div>
+        <div class="perk-item"><i class="fas fa-check-circle"></i><span>Behavioral analytics & insights</span></div>
+        <div class="perk-item"><i class="fas fa-check-circle"></i><span>Gamification & achievement badges</span></div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card glass">
+        <div class="auth-card-header">
+          <h2>Create Account</h2>
+          <p>Already have an account? <a href="login.html" class="auth-link">Sign in</a></p>
+        </div>
+
+        <!-- Step indicator -->
+        <div class="step-indicator">
+          <div class="step active" id="step-ind-1"><span>1</span></div>
+          <div class="step-line"></div>
+          <div class="step" id="step-ind-2"><span>2</span></div>
+          <div class="step-line"></div>
+          <div class="step" id="step-ind-3"><span>3</span></div>
+        </div>
+
+        <form id="register-form" novalidate>
+          <!-- Step 1: Personal Info -->
+          <div class="form-step" id="step-1">
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-user"></i> Full Name</label>
+              <input type="text" id="name" class="form-input" placeholder="Your full name" required />
+              <span class="field-error" id="name-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-envelope"></i> Email Address</label>
+              <input type="email" id="reg-email" class="form-input" placeholder="you@example.com" required />
+              <span class="field-error" id="reg-email-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-birthday-cake"></i> Age</label>
+              <input type="number" id="age" class="form-input" placeholder="Your age" min="13" max="99" />
+            </div>
+            <button type="button" class="btn btn-primary w-full" onclick="nextStep(2)">Continue <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <!-- Step 2: Password -->
+          <div class="form-step hidden" id="step-2">
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-lock"></i> Password</label>
+              <div class="input-password-wrap">
+                <input type="password" id="reg-password" class="form-input" placeholder="Create a strong password" required />
+                <button type="button" class="pwd-toggle" onclick="togglePwd('reg-password', this)"><i class="fas fa-eye"></i></button>
+              </div>
+              <div class="password-strength" id="pwd-strength"></div>
+              <span class="field-error" id="reg-pwd-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-lock"></i> Confirm Password</label>
+              <div class="input-password-wrap">
+                <input type="password" id="reg-confirm" class="form-input" placeholder="Confirm your password" required />
+                <button type="button" class="pwd-toggle" onclick="togglePwd('reg-confirm', this)"><i class="fas fa-eye"></i></button>
+              </div>
+              <span class="field-error" id="confirm-error"></span>
+            </div>
+            <div class="form-row">
+              <button type="button" class="btn btn-ghost" onclick="goStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
+              <button type="button" class="btn btn-primary" onclick="nextStep(3)">Continue <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- Step 3: Goals -->
+          <div class="form-step hidden" id="step-3">
+            <p class="form-label mb-16">What best describes your goal?</p>
+            <div class="goal-grid" id="goal-grid">
+              <div class="goal-btn" data-goal="social">📱 Social Media</div>
+              <div class="goal-btn" data-goal="gaming">🎮 Gaming</div>
+              <div class="goal-btn" data-goal="scrolling">📜 Doom Scrolling</div>
+              <div class="goal-btn" data-goal="sleep">😴 Sleep Issues</div>
+              <div class="goal-btn" data-goal="focus">🎯 Focus & Productivity</div>
+              <div class="goal-btn" data-goal="anxiety">😰 Screen Anxiety</div>
+            </div>
+            <label class="checkbox-label mt-16">
+              <input type="checkbox" id="terms" required />
+              <span class="checkmark"></span>
+              I agree to the <a href="#" class="auth-link">Terms of Service</a> and <a href="#" class="auth-link">Privacy Policy</a>
+            </label>
+            <span class="field-error" id="terms-error"></span>
+            <div class="form-row mt-16">
+              <button type="button" class="btn btn-ghost" onclick="goStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+              <button type="submit" class="btn btn-primary" id="reg-btn"><i class="fas fa-rocket"></i> Create Account</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+  <script>
+    let selectedGoal = '';
+    document.querySelectorAll('.goal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.goal-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedGoal = btn.dataset.goal;
+      });
+    });
+
+    function goStep(n) {
+      document.querySelectorAll('.form-step').forEach(s => s.classList.add('hidden'));
+      document.getElementById('step-' + n).classList.remove('hidden');
+      document.querySelectorAll('.step').forEach((s, i) => {
+        s.classList.toggle('active', i < n);
+        s.classList.toggle('done', i < n - 1);
+      });
+    }
+
+    function nextStep(n) {
+      if (n === 2) {
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        let ok = true;
+        document.getElementById('name-error').textContent = '';
+        document.getElementById('reg-email-error').textContent = '';
+        if (!name) { document.getElementById('name-error').textContent = 'Name is required.'; ok = false; }
+        if (!email || !/\S+@\S+\.\S+/.test(email)) { document.getElementById('reg-email-error').textContent = 'Valid email required.'; ok = false; }
+        if (!ok) return;
+      }
+      if (n === 3) {
+        const pwd = document.getElementById('reg-password').value;
+        const conf = document.getElementById('reg-confirm').value;
+        let ok = true;
+        document.getElementById('reg-pwd-error').textContent = '';
+        document.getElementById('confirm-error').textContent = '';
+        if (!pwd || pwd.length < 6) { document.getElementById('reg-pwd-error').textContent = 'Min 6 characters.'; ok = false; }
+        if (pwd !== conf) { document.getElementById('confirm-error').textContent = 'Passwords do not match.'; ok = false; }
+        if (!ok) return;
+      }
+      goStep(n);
+    }
+
+    function togglePwd(id, btn) {
+      const inp = document.getElementById(id);
+      const icon = btn.querySelector('i');
+      if (inp.type === 'password') { inp.type = 'text'; icon.className = 'fas fa-eye-slash'; }
+      else { inp.type = 'password'; icon.className = 'fas fa-eye'; }
+    }
+
+    document.getElementById('reg-password').addEventListener('input', function() {
+      const v = this.value;
+      const strength = document.getElementById('pwd-strength');
+      let score = 0;
+      if (v.length >= 8) score++;
+      if (/[A-Z]/.test(v)) score++;
+      if (/[0-9]/.test(v)) score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+      const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+      const colors = ['', '#EF4444', '#F59E0B', '#6366F1', '#10B981'];
+      strength.innerHTML = v ? `<div class="pwd-bar"><div style="width:${score*25}%;background:${colors[score]}"></div></div><small style="color:${colors[score]}">${labels[score]}</small>` : '';
+    });
+
+    document.getElementById('register-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const terms = document.getElementById('terms').checked;
+      if (!terms) { document.getElementById('terms-error').textContent = 'You must accept the terms.'; return; }
+
+      const user = {
+        id: Date.now(),
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('reg-email').value.trim(),
+        age: document.getElementById('age').value,
+        password: document.getElementById('reg-password').value,
+        goal: selectedGoal,
+        joinDate: new Date().toISOString(),
+        avatar: null
+      };
+
+      const users = Store.get('users', []);
+      if (users.find(u => u.email === user.email)) { Toast.error('Email already registered.'); return; }
+
+      const btn = document.getElementById('reg-btn');
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        users.push(user);
+        Store.set('users', users);
+        Auth.login(user, false);
+        Gamification.addXP(100);
+        Toast.success('Welcome to NeuroBalance, ' + user.name + '! 🎉');
+        setTimeout(() => window.location.href = 'assessment.html', 800);
+      }, 1500);
+    });
+
+    if (Auth.isLoggedIn()) window.location.href = 'dashboard.html';
+  </script>
+</body>
+</html>

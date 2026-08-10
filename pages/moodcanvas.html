@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>MoodCanvas – NeuroBalance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+<link rel="stylesheet" href="../css/animations.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="../css/features.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a>
+      <button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sb-avatar">U</div>
+      <div class="user-info"><strong class="sidebar-username">User</strong><small class="sidebar-email">user@example.com</small><div class="user-level"><i class="fas fa-star"></i> <span class="sidebar-level">Level 1</span></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section"><div class="nav-section-label">Main</div>
+        <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="assessment.html" class="nav-item"><i class="fas fa-clipboard-check"></i> Assessment</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Recovery</div>
+        <a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a>
+        <a href="focus.html" class="nav-item"><i class="fas fa-bullseye"></i> Focus Mode</a>
+        <a href="journal.html" class="nav-item"><i class="fas fa-book-open"></i> Journal</a>
+        <a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Brain Training</div>
+        <a href="neurogames.html" class="nav-item"><i class="fas fa-gamepad"></i> NeuroGames</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Life Modules</div>
+        <a href="skillsprint.html" class="nav-item"><i class="fas fa-bolt"></i> SkillSprint</a>
+        <a href="moodcanvas.html" class="nav-item active"><i class="fas fa-palette"></i> MoodCanvas</a>
+        <a href="mindgarden.html" class="nav-item"><i class="fas fa-seedling"></i> MindGarden</a>
+        <a href="dreambuilder.html" class="nav-item"><i class="fas fa-star"></i> DreamBuilder</a>
+        <a href="neurofitness.html" class="nav-item"><i class="fas fa-dumbbell"></i> NeuroFitness</a>
+        <a href="bookverse.html" class="nav-item"><i class="fas fa-book"></i> BookVerse</a>
+        <a href="mindlab.html" class="nav-item"><i class="fas fa-flask"></i> MindLab</a>
+        <a href="neuropet.html" class="nav-item"><i class="fas fa-paw"></i> NeuroPet</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">AI Vision</div>
+        <a href="visionfit.html" class="nav-item"><i class="fas fa-eye"></i> Vision AI Fitness <span style="font-size:0.55rem;background:linear-gradient(135deg,#6366F1,#10B981);color:#fff;padding:2px 5px;border-radius:4px;margin-left:4px;">NEW</span></a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Account</div>
+        <a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+        <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);width:100%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+      <div><div class="topbar-title">🎨 MoodCanvas</div><div class="topbar-subtitle">Express your emotions through art</div></div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-sm" onclick="MoodCanvas.toggleBreathing()"><i class="fas fa-wind"></i> Breathe</button>
+        <button class="btn btn-primary btn-sm" onclick="MoodCanvas.saveCanvas()"><i class="fas fa-save"></i> Save</button>
+      </div>
+    </div>
+
+    <div style="padding:24px;max-width:1100px;">
+      <div class="feature-hero" style="background:linear-gradient(135deg,rgba(139,92,246,0.18),rgba(6,182,212,0.12));">
+        <div class="feature-hero-badge"><i class="fas fa-palette"></i> MOOD CANVAS</div>
+        <h1>Paint Your Emotions</h1>
+        <p>Choose a mood, pick your colors, and let your feelings flow onto the canvas</p>
+        <div class="feature-hero-icon"><i class="fas fa-paint-brush"></i></div>
+      </div>
+
+      <!-- Mood selector -->
+      <div class="feat-card" style="margin-bottom:20px;">
+        <div class="feat-card-header"><span class="feat-card-title">How are you feeling right now?</span></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;" id="mood-selector">
+          <button class="btn btn-ghost" onclick="MoodCanvas.setMood('happy','#FBBF24','😊')" data-mood="happy">😊 Happy</button>
+          <button class="btn btn-ghost" onclick="MoodCanvas.setMood('calm','#60A5FA','😌')" data-mood="calm">😌 Calm</button>
+          <button class="btn btn-ghost" onclick="MoodCanvas.setMood('anxious','#F87171','😰')" data-mood="anxious">😰 Anxious</button>
+          <button class="btn btn-ghost" onclick="MoodCanvas.setMood('energized','#FB923C','⚡')" data-mood="energized">⚡ Energized</button>
+          <button class="btn btn-ghost" onclick="MoodCanvas.setMood('sad','#A78BFA','😢')" data-mood="sad">😢 Sad</button>
+          <button class="btn btn-ghost" onclick="MoodCanvas.setMood('grateful','#34D399','🙏')" data-mood="grateful">🙏 Grateful</button>
+        </div>
+        <div id="mood-insight" style="margin-top:12px;padding:10px 14px;background:var(--bg-3);border-radius:10px;font-size:0.85rem;display:none;"></div>
+      </div>
+
+      <div class="feat-grid-2" style="margin-bottom:20px;align-items:start;">
+        <!-- Canvas -->
+        <div>
+          <div class="canvas-wrap">
+            <canvas id="mood-canvas" width="500" height="380"></canvas>
+            <div class="canvas-toolbar">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;" id="color-swatches"></div>
+              <div class="divider" style="width:1px;height:30px;margin:0;background:var(--border);"></div>
+              <button class="brush-btn active" id="brush-small" onclick="MoodCanvas.setBrush(4,'small')">S</button>
+              <button class="brush-btn" id="brush-med" onclick="MoodCanvas.setBrush(10,'med')">M</button>
+              <button class="brush-btn" id="brush-large" onclick="MoodCanvas.setBrush(20,'large')">L</button>
+              <button class="brush-btn" id="brush-erase" onclick="MoodCanvas.setEraser()">⌫ Erase</button>
+              <button class="brush-btn" onclick="MoodCanvas.clearCanvas()">🗑 Clear</button>
+              <button class="brush-btn" onclick="MoodCanvas.downloadCanvas()"><i class="fas fa-download"></i></button>
+            </div>
+          </div>
+          <div id="mood-intention" style="margin-top:12px;">
+            <input class="form-input" id="intention-input" placeholder="Set today's intention... (e.g., 'I choose peace today')" />
+            <button class="btn btn-ghost btn-sm" onclick="MoodCanvas.saveIntention()" style="margin-top:8px;width:100%;">Set Intention ✨</button>
+          </div>
+        </div>
+
+        <!-- Side panel -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <!-- Gratitude wall -->
+          <div class="feat-card">
+            <div class="feat-card-header"><span class="feat-card-title">🙏 Gratitude Wall</span></div>
+            <div id="gratitude-list" style="margin-bottom:12px;display:flex;flex-direction:column;gap:8px;"></div>
+            <textarea class="form-textarea" id="gratitude-input" rows="2" placeholder="I'm grateful for..." style="min-height:60px;"></textarea>
+            <button class="btn btn-primary btn-sm" onclick="MoodCanvas.addGratitude()" style="margin-top:8px;width:100%;">Add ✨</button>
+          </div>
+          <!-- Reflection prompt -->
+          <div class="feat-card">
+            <div class="feat-card-header"><span class="feat-card-title">💭 Daily Reflection</span></div>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;" id="reflection-prompt">Loading prompt...</p>
+            <textarea class="form-textarea" id="reflection-input" rows="3" placeholder="Write your reflection here..." style="min-height:80px;"></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button class="btn btn-primary btn-sm" onclick="MoodCanvas.saveReflection()" style="flex:1;">Save</button>
+              <button class="btn btn-ghost btn-sm" onclick="MoodCanvas.newPrompt()"><i class="fas fa-sync"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 30-day mood timeline -->
+      <div class="feat-card" style="margin-bottom:20px;">
+        <div class="feat-card-header"><span class="feat-card-title">📅 30-Day Mood Timeline</span></div>
+        <div id="mood-timeline" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
+      </div>
+
+      <!-- Weekly mood chart -->
+      <div class="feat-grid-2">
+        <div class="feat-card">
+          <div class="feat-card-header"><span class="feat-card-title">📊 Weekly Mood Patterns</span></div>
+          <canvas id="mood-chart" height="160"></canvas>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-header"><span class="feat-card-title">📝 Today's Intention</span></div>
+          <div id="today-intention" style="font-size:1.1rem;font-style:italic;color:var(--text);padding:16px;background:var(--bg-3);border-radius:10px;min-height:60px;">No intention set yet</div>
+          <div style="margin-top:16px;">
+            <div class="feat-card-title" style="margin-bottom:10px;">Recent Reflections</div>
+            <div id="reflection-history" class="scroll-list" style="max-height:200px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Breathing overlay -->
+<div class="breathing-overlay" id="breathing-overlay">
+  <div class="breathing-circle"></div>
+  <div class="breathing-text" id="breathing-label">Breathe In...</div>
+  <button class="btn btn-ghost" onclick="MoodCanvas.toggleBreathing()" style="margin-top:24px;">Close</button>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/moodcanvas.js"></script>
+</body>
+</html>

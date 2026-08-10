@@ -1,0 +1,304 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NeuroWisdom – AI Wisdom & Personal Growth | NeuroBalance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/main.css"/>
+<link rel="stylesheet" href="../css/dashboard.css"/>
+<link rel="stylesheet" href="../css/features.css"/>
+<link rel="stylesheet" href="../css/animations.css"/>
+<link rel="stylesheet" href="../css/neurowisdom.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div id="loading-screen" class="loading-screen">
+  <div class="loader-content">
+    <div class="loader-logo"><div class="loader-icon" style="background:linear-gradient(135deg,#F59E0B,#EF4444)"><i class="fas fa-om"></i></div><span>NeuroWisdom</span></div>
+    <div class="loader-bar"><div class="loader-fill" style="background:linear-gradient(90deg,#F59E0B,#EF4444)"></div></div>
+  </div>
+</div>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a>
+    <button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="sidebar-user">
+    <div class="user-avatar" id="sb-avatar">U</div>
+    <div class="user-info"><strong class="sidebar-username">User</strong><small class="sidebar-email">user@app.com</small><div class="user-level"><i class="fas fa-star"></i> <span class="sidebar-level">Level 1</span></div></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section"><div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="assessment.html" class="nav-item"><i class="fas fa-clipboard-check"></i> Assessment</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Recovery</div>
+      <a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a>
+      <a href="focus.html" class="nav-item"><i class="fas fa-bullseye"></i> Focus Mode</a>
+      <a href="journal.html" class="nav-item"><i class="fas fa-book-open"></i> Journal</a>
+      <a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Brain Training</div>
+      <a href="neurogames.html" class="nav-item"><i class="fas fa-gamepad"></i> NeuroGames</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Life Modules</div>
+      <a href="skillsprint.html" class="nav-item"><i class="fas fa-bolt"></i> SkillSprint</a>
+      <a href="moodcanvas.html" class="nav-item"><i class="fas fa-palette"></i> MoodCanvas</a>
+      <a href="mindgarden.html" class="nav-item"><i class="fas fa-seedling"></i> MindGarden</a>
+      <a href="dreambuilder.html" class="nav-item"><i class="fas fa-star"></i> DreamBuilder</a>
+      <a href="bookverse.html" class="nav-item"><i class="fas fa-book"></i> BookVerse</a>
+      <a href="mindlab.html" class="nav-item"><i class="fas fa-flask"></i> MindLab</a>
+      <a href="neuropet.html" class="nav-item"><i class="fas fa-paw"></i> NeuroPet</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Wisdom</div>
+      <a href="neurowisdom.html" class="nav-item active"><i class="fas fa-om"></i> NeuroWisdom</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">AI Vision</div>
+      <a href="visionfit.html" class="nav-item"><i class="fas fa-eye"></i> Vision AI Fitness</a>
+      <a href="wellness-challenge.html" class="nav-item"><i class="fas fa-star"></i> Wellness Challenge</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Account</div>
+      <a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+      <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);width:100%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+</aside>
+
+<div class="main-content">
+  <header class="topbar">
+    <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+    <div>
+      <div class="topbar-title">🕉️ NeuroWisdom</div>
+      <div class="topbar-subtitle">AI Wisdom & Personal Growth Hub</div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-actions">
+      <div class="nw-xp-pill"><i class="fas fa-star"></i> <span id="nw-xp">0</span> Wisdom XP</div>
+      <div class="nw-streak-pill"><i class="fas fa-fire"></i> <span id="nw-streak">0</span> day streak</div>
+      <button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon" id="theme-icon"></i></button>
+    </div>
+  </header>
+
+  <!-- Floating particles canvas -->
+  <canvas id="nw-particles" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.3;"></canvas>
+
+  <div style="padding:24px;max-width:1280px;position:relative;z-index:1;">
+
+    <!-- Tab Bar -->
+    <div class="feat-tab-bar nw-tabs">
+      <button class="feat-tab active" onclick="NW.showTab('dashboard',this)"><i class="fas fa-om"></i> Wisdom Hub</button>
+      <button class="feat-tab" onclick="NW.showTab('stories',this)"><i class="fas fa-book"></i> WisdomVerse</button>
+      <button class="feat-tab" onclick="NW.showTab('gita',this)"><i class="fas fa-pray"></i> Gita Wisdom</button>
+      <button class="feat-tab" onclick="NW.showTab('morning',this)"><i class="fas fa-sun"></i> Morning Capsule</button>
+      <button class="feat-tab" onclick="NW.showTab('night',this)"><i class="fas fa-moon"></i> Night Reflection</button>
+      <button class="feat-tab" onclick="NW.showTab('missions',this)"><i class="fas fa-crosshairs"></i> Missions</button>
+      <button class="feat-tab" onclick="NW.showTab('legends',this)"><i class="fas fa-crown"></i> Legends</button>
+      <button class="feat-tab" onclick="NW.showTab('virtues',this)"><i class="fas fa-heart"></i> Virtue Tracker</button>
+    </div>
+
+    <!-- ══ DASHBOARD TAB ══ -->
+    <div id="tab-dashboard" class="nw-tab-content">
+      <!-- Hero -->
+      <div class="nw-hero">
+        <div class="nw-hero-bg"></div>
+        <div class="nw-hero-inner">
+          <div class="nw-hero-left">
+            <div class="nw-hero-badge"><i class="fas fa-om"></i> AI WISDOM HUB</div>
+            <h1 class="nw-hero-title">Replace Scrolling with <span class="nw-gradient-text">Wisdom</span></h1>
+            <p>Every story you read, every verse you reflect on, every mission you complete makes you stronger. Wisdom is the greatest weapon against digital addiction.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+              <button class="btn btn-primary btn-lg" onclick="NW.startDailyChallenge()"><i class="fas fa-play"></i> Today's Challenge</button>
+              <button class="btn btn-ghost btn-lg" onclick="NW.showTab('stories',document.querySelectorAll('.feat-tab')[1])"><i class="fas fa-book"></i> Read Stories</button>
+            </div>
+          </div>
+          <div class="nw-hero-right" id="nw-guru-card">
+            <div class="nw-guru-avatar"><i class="fas fa-robot"></i></div>
+            <div class="nw-guru-name">NeuroGuru AI</div>
+            <div class="nw-guru-msg" id="guru-welcome-msg">Loading your wisdom for today...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="nw-stats-row" id="nw-stats-row"></div>
+
+      <!-- Daily Wisdom + Gita Verse -->
+      <div class="nw-grid-2" style="margin-bottom:20px;">
+        <div class="nw-card nw-daily-wisdom-card">
+          <div class="nw-card-badge-top"><i class="fas fa-sun"></i> DAILY WISDOM</div>
+          <div class="nw-daily-quote" id="daily-quote-text"></div>
+          <div class="nw-daily-author" id="daily-quote-author"></div>
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" onclick="NW.refreshDailyWisdom()"><i class="fas fa-sync"></i> New Quote</button>
+            <button class="btn btn-ghost btn-sm" onclick="NW.saveWisdom()"><i class="fas fa-bookmark"></i> Save</button>
+            <button class="btn btn-ghost btn-sm" onclick="NW.shareWisdom()"><i class="fas fa-share-alt"></i> Share</button>
+          </div>
+        </div>
+        <div class="nw-card nw-gita-quick-card">
+          <div class="nw-card-badge-top" style="background:rgba(245,158,11,0.15);color:#F59E0B;border-color:rgba(245,158,11,0.25);"><i class="fas fa-pray"></i> VERSE OF THE DAY</div>
+          <div class="nw-verse-sanskrit" id="daily-verse-sanskrit"></div>
+          <div class="nw-verse-english" id="daily-verse-english"></div>
+          <div class="nw-verse-apply" id="daily-verse-apply"></div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:12px;" onclick="NW.showTab('gita',document.querySelectorAll('.feat-tab')[2])"><i class="fas fa-arrow-right"></i> Full Gita Section</button>
+        </div>
+      </div>
+
+      <!-- Today's Challenge + Recent Stories -->
+      <div class="nw-grid-2" style="margin-bottom:20px;">
+        <div class="nw-card">
+          <div class="feat-card-header"><span class="feat-card-title"><i class="fas fa-crosshairs" style="color:#F59E0B"></i> Today's Missions</span><span class="tag orange" id="missions-done-tag">0/3 done</span></div>
+          <div id="today-missions-list"></div>
+        </div>
+        <div class="nw-card">
+          <div class="feat-card-header"><span class="feat-card-title"><i class="fas fa-history" style="color:var(--primary)"></i> Continue Reading</span></div>
+          <div id="continue-reading-list"></div>
+        </div>
+      </div>
+
+      <!-- Virtue Progress + NeuroGuru Chat -->
+      <div class="nw-grid-2">
+        <div class="nw-card">
+          <div class="feat-card-header"><span class="feat-card-title"><i class="fas fa-heart" style="color:#F43F5E"></i> Virtue Progress</span><span class="tag green" id="char-score-tag">Score: 0</span></div>
+          <div id="virtue-preview"></div>
+        </div>
+        <div class="nw-card nw-guru-chat-card">
+          <div class="feat-card-header"><span class="feat-card-title"><i class="fas fa-robot" style="color:var(--primary)"></i> NeuroGuru AI</span><span style="font-size:0.7rem;color:#10B981;">● Online</span></div>
+          <div class="nw-chat-messages" id="guru-chat-messages"></div>
+          <div class="nw-chat-input-row">
+            <input id="guru-chat-input" class="form-input" placeholder="Ask about wisdom, values, productivity..." style="flex:1;font-size:0.85rem;"/>
+            <button class="btn btn-primary btn-sm" onclick="NW.sendGuruMessage()"><i class="fas fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ WISDOMVERSE TAB ══ -->
+    <div id="tab-stories" class="nw-tab-content hidden">
+      <!-- Category filter -->
+      <div class="nw-category-filter" id="story-categories"></div>
+      <!-- Stories grid -->
+      <div class="nw-stories-grid" id="stories-grid"></div>
+      <!-- Story Reader (hidden) -->
+      <div class="nw-story-reader hidden" id="story-reader">
+        <div class="nw-reader-header">
+          <button class="btn btn-ghost btn-sm" onclick="NW.closeStory()"><i class="fas fa-arrow-left"></i> Back</button>
+          <div class="nw-reader-meta" id="reader-meta"></div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="NW.toggleBookmark()"><i class="fas fa-bookmark" id="bookmark-icon"></i></button>
+            <button class="btn btn-ghost btn-sm" onclick="NW.toggleNarration()"><i class="fas fa-volume-up" id="narrate-icon"></i> Listen</button>
+          </div>
+        </div>
+        <div class="nw-reader-progress-bar"><div id="reader-progress-fill" style="width:0%"></div></div>
+        <div class="nw-story-content" id="story-content-area"></div>
+        <div class="nw-ai-analysis hidden" id="ai-analysis"></div>
+        <div class="nw-reflection-area hidden" id="reflection-area"></div>
+      </div>
+    </div>
+
+    <!-- ══ GITA TAB ══ -->
+    <div id="tab-gita" class="nw-tab-content hidden">
+      <div class="nw-gita-hero">
+        <div class="nw-gita-hero-bg"></div>
+        <div style="position:relative;z-index:1;text-align:center;padding:40px;">
+          <div style="font-size:2.5rem;margin-bottom:8px;">🕉️</div>
+          <h2 style="font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:8px;">Bhagavad Gita Wisdom</h2>
+          <p style="color:rgba(255,255,255,0.8);">Timeless wisdom for the modern digital age</p>
+        </div>
+      </div>
+      <div class="nw-grid-2" style="margin-bottom:20px;">
+        <div class="nw-card nw-verse-card" id="gita-verse-display"></div>
+        <div class="nw-card">
+          <div class="feat-card-header"><span class="feat-card-title"><i class="fas fa-list"></i> All Verses</span><span class="tag purple" id="saved-verses-tag">0 saved</span></div>
+          <div class="nw-gita-list" id="gita-verse-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MORNING CAPSULE TAB ══ -->
+    <div id="tab-morning" class="nw-tab-content hidden">
+      <div class="nw-morning-hero" id="morning-hero-bg">
+        <div class="nw-sunrise-anim">☀️</div>
+        <h2 style="font-family:'Playfair Display',serif;color:#fff;font-size:1.8rem;margin:8px 0;">Good Morning!</h2>
+        <p style="color:rgba(255,255,255,0.8);" id="morning-greeting">Your daily wisdom capsule is ready</p>
+      </div>
+      <div class="nw-morning-grid" id="morning-capsule-grid"></div>
+    </div>
+
+    <!-- ══ NIGHT REFLECTION TAB ══ -->
+    <div id="tab-night" class="nw-tab-content hidden">
+      <div class="nw-night-hero">
+        <div class="nw-stars-anim">🌙✨⭐</div>
+        <h2 style="font-family:'Playfair Display',serif;color:#fff;font-size:1.8rem;margin:8px 0;">Evening Reflection</h2>
+        <p style="color:rgba(255,255,255,0.7);">Review your day with wisdom and gratitude</p>
+      </div>
+      <div class="nw-grid-2">
+        <div class="nw-card">
+          <div class="feat-card-header"><span class="feat-card-title"><i class="fas fa-moon" style="color:#818CF8"></i> Today's Reflection</span><span class="feat-streak nw-refl-streak"><i class="fas fa-fire"></i> <span id="refl-streak">0</span> day streak</span></div>
+          <div id="reflection-form"></div>
+        </div>
+        <div class="nw-card">
+          <div class="feat-card-header"><span class="feat-card-title"><i class="fas fa-robot" style="color:var(--primary)"></i> AI Analysis</span></div>
+          <div id="reflection-ai-output"><p style="color:var(--text-muted);font-size:0.85rem;">Complete tonight's reflection to receive your AI analysis.</p></div>
+        </div>
+      </div>
+      <div class="nw-card" style="margin-top:20px;">
+        <div class="feat-card-header"><span class="feat-card-title"><i class="fas fa-history"></i> Past Reflections</span><button class="btn btn-ghost btn-sm" onclick="NW.exportReflections()"><i class="fas fa-download"></i> Export PDF</button></div>
+        <div id="past-reflections"></div>
+      </div>
+    </div>
+
+    <!-- ══ MISSIONS TAB ══ -->
+    <div id="tab-missions" class="nw-tab-content hidden">
+      <div class="nw-missions-hero"><div class="nw-hero-bg"></div><div style="position:relative;z-index:1;padding:32px 40px;"><h2 style="font-size:1.8rem;font-weight:800;margin-bottom:8px;">Story-Based Missions</h2><p style="color:var(--text-muted);">Complete daily missions inspired by the world's greatest wisdom traditions</p></div></div>
+      <div class="feat-tab-bar" style="margin-top:20px;" id="mission-type-tabs">
+        <button class="feat-tab active" onclick="NW.filterMissions('daily',this)">📅 Daily</button>
+        <button class="feat-tab" onclick="NW.filterMissions('weekly',this)">📆 Weekly</button>
+        <button class="feat-tab" onclick="NW.filterMissions('monthly',this)">🗓️ Monthly</button>
+        <button class="feat-tab" onclick="NW.filterMissions('special',this)">⭐ Special</button>
+      </div>
+      <div class="nw-missions-grid" id="missions-grid"></div>
+    </div>
+
+    <!-- ══ LEGENDS TAB ══ -->
+    <div id="tab-legends" class="nw-tab-content hidden">
+      <div class="nw-legends-header"><div class="nw-hero-bg"></div><div style="position:relative;z-index:1;padding:32px 40px;"><h2 style="font-size:1.8rem;font-weight:800;margin-bottom:8px;">👑 Legends Library</h2><p style="color:var(--text-muted);">Learn from the greatest minds and souls in human history</p></div></div>
+      <div class="nw-legends-grid" id="legends-grid"></div>
+      <!-- Legend Profile (hidden) -->
+      <div class="nw-legend-profile hidden" id="legend-profile"></div>
+    </div>
+
+    <!-- ══ VIRTUE TRACKER TAB ══ -->
+    <div id="tab-virtues" class="nw-tab-content hidden">
+      <div class="nw-virtues-hero"><div class="nw-hero-bg"></div><div style="position:relative;z-index:1;padding:32px 40px;"><h2 style="font-size:1.8rem;font-weight:800;margin-bottom:8px;">💎 Virtue Tracker</h2><p style="color:var(--text-muted);">Build your character, one virtue at a time</p></div></div>
+      <div class="nw-grid-2" style="margin-bottom:20px;">
+        <div class="nw-card"><div class="feat-card-header"><span class="feat-card-title"><i class="fas fa-chart-radar" style="color:var(--primary)"></i> Character Profile</span></div><canvas id="virtue-radar" height="300"></canvas></div>
+        <div class="nw-card"><div class="feat-card-header"><span class="feat-card-title"><i class="fas fa-trophy" style="color:#F59E0B"></i> Character Growth Score</span><span class="nw-char-score" id="overall-char-score">0</span></div><div id="virtue-bars"></div></div>
+      </div>
+      <div class="nw-card"><div class="feat-card-header"><span class="feat-card-title"><i class="fas fa-robot"></i> NeuroGuru Virtue Recommendations</span></div><div id="virtue-ai-tips"></div></div>
+    </div>
+
+  </div><!-- /padding -->
+</div><!-- /main-content -->
+</div><!-- /app-shell -->
+
+<!-- Story Complete Modal -->
+<div class="nw-modal-overlay hidden" id="story-complete-modal">
+  <div class="nw-modal"><div id="story-complete-content"></div></div>
+</div>
+
+<!-- Achievement Popup -->
+<div class="nw-achievement-overlay hidden" id="achievement-overlay">
+  <div class="nw-achievement-card" id="achievement-card-content"></div>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/neurowisdom.js"></script>
+</body></html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroBalance – AI-Powered Digital Addiction Recovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+<link rel="stylesheet" href="css/animations.css"/>
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader-content">
+      <div class="loader-logo">
+        <div class="loader-icon"><i class="fas fa-brain"></i></div>
+        <span>NeuroBalance</span>
+      </div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="fas fa-brain"></i><span>NeuroBalance</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#stats">Statistics</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+        <a href="pages/login.html" class="btn btn-ghost">Login</a>
+        <a href="pages/register.html" class="btn btn-primary">Get Started</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-orbs">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-content" data-aos="fade-up">
+        <div class="hero-eyebrow">
+          <div class="hero-eyebrow-dot"></div>
+          AI-Powered Wellness Platform
+        </div>
+        <h1 class="hero-title">
+          Reclaim Your Mind<br>
+          <span class="line-2">from <span class="gradient-text">Digital Addiction</span></span>
+        </h1>
+        <p class="hero-subtitle">NeuroBalance uses advanced AI to analyze your digital behavior, build personalized recovery plans, and guide you to a healthier life with technology.</p>
+        <div class="hero-actions">
+          <a href="pages/register.html" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> Start Free Today</a>
+          <a href="#features" class="btn btn-ghost btn-lg"><i class="fas fa-play-circle"></i> See How It Works</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="stat-num-wrap"><span class="stat-num" data-target="50000">0</span><span class="stat-suffix">+</span></div>
+            <span class="stat-label">Users Recovered</span>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-num-wrap"><span class="stat-num" data-target="94">0</span><span class="stat-suffix">%</span></div>
+            <span class="stat-label">Success Rate</span>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-num-wrap"><span class="stat-num" data-target="21">0</span><span class="stat-suffix">+</span></div>
+            <span class="stat-label">Day Programs</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual" data-aos="fade-left" data-aos-delay="200">
+        <div class="device-glow"></div>
+        <div class="hero-device">
+          <div class="device-screen">
+            <div class="device-header">
+              <div class="device-dot"></div><div class="device-dot"></div><div class="device-dot"></div>
+            </div>
+            <div class="device-content">
+              <div class="mini-dashboard">
+                <div class="mini-stat-item"><div class="mini-ring-wrap"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.91" fill="none" stroke="#1e2a40" stroke-width="3"/><circle cx="18" cy="18" r="15.91" fill="none" stroke="#6366F1" stroke-width="3" stroke-dasharray="72 28" stroke-dashoffset="25" stroke-linecap="round"/></svg><span>72</span></div><small>Wellness</small></div>
+                <div class="mini-stat-item"><div class="mini-ring-wrap"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.91" fill="none" stroke="#1e2a40" stroke-width="3"/><circle cx="18" cy="18" r="15.91" fill="none" stroke="#06B6D4" stroke-width="3" stroke-dasharray="85 15" stroke-dashoffset="25" stroke-linecap="round"/></svg><span>85</span></div><small>Focus</small></div>
+                <div class="mini-stat-item"><div class="mini-ring-wrap"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.91" fill="none" stroke="#1e2a40" stroke-width="3"/><circle cx="18" cy="18" r="15.91" fill="none" stroke="#10B981" stroke-width="3" stroke-dasharray="60 40" stroke-dashoffset="25" stroke-linecap="round"/></svg><span>60</span></div><small>Recovery</small></div>
+              </div>
+              <div class="mini-chart">
+                <svg viewBox="0 0 200 60" preserveAspectRatio="none">
+                  <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
+                  <polyline points="0,50 30,35 60,40 90,20 120,30 150,15 200,10" fill="none" stroke="url(#cg)" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <div class="mini-bot"><i class="fas fa-robot"></i><span>NeuroBot: "Great progress today!"</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-card fc-1"><i class="fas fa-fire" style="color:#F97316"></i><div><strong>7-day streak!</strong><br><small>Keep it up 🎉</small></div></div>
+        <div class="floating-card fc-2"><i class="fas fa-moon" style="color:#818CF8"></i><div><strong>Sleep improved</strong><br><small>+45 min avg</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section class="problem-section" id="problem">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">The Problem</span>
+        <h2>Digital Addiction is a <span class="gradient-text">Silent Crisis</span></h2>
+        <p>Billions are caught in engineered dopamine loops. The consequences are real and measurable.</p>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card glass" data-aos="fade-up" data-aos-delay="100"><div class="problem-icon"><i class="fas fa-mobile-alt"></i></div><h3>7+ Hours Daily</h3><p>Average screen time for adults, stealing time from relationships, health, and purpose.</p></div>
+        <div class="problem-card glass" data-aos="fade-up" data-aos-delay="200"><div class="problem-icon"><i class="fas fa-brain"></i></div><h3>Shrinking Attention</h3><p>Average attention span dropped from 12 to 8 seconds in the last decade.</p></div>
+        <div class="problem-card glass" data-aos="fade-up" data-aos-delay="300"><div class="problem-icon"><i class="fas fa-moon"></i></div><h3>Sleep Destruction</h3><p>60% of adults report disrupted sleep directly caused by late-night device usage.</p></div>
+        <div class="problem-card glass" data-aos="fade-up" data-aos-delay="400"><div class="problem-icon"><i class="fas fa-heart-broken"></i></div><h3>Mental Health Crisis</h3><p>Heavy social media use correlates with 3× higher rates of depression and anxiety.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-section" id="stats">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">By The Numbers</span>
+        <h2>The Scale of <span class="gradient-text">Digital Dependency</span></h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card glass" data-aos="zoom-in" data-aos-delay="100"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-value"><span class="counter" data-target="3.8" data-decimal="1">0</span>B</div><div class="stat-desc">Social media addicts worldwide</div></div>
+        <div class="stat-card glass" data-aos="zoom-in" data-aos-delay="200"><div class="stat-icon"><i class="fas fa-clock"></i></div><div class="stat-value"><span class="counter" data-target="6.5" data-decimal="1">0</span>h</div><div class="stat-desc">Average daily screen time globally</div></div>
+        <div class="stat-card glass" data-aos="zoom-in" data-aos-delay="300"><div class="stat-icon"><i class="fas fa-chart-line"></i></div><div class="stat-value"><span class="counter" data-target="40">0</span>%</div><div class="stat-desc">Productivity loss from digital distraction</div></div>
+        <div class="stat-card glass" data-aos="zoom-in" data-aos-delay="400"><div class="stat-icon"><i class="fas fa-smile"></i></div><div class="stat-value"><span class="counter" data-target="94">0</span>%</div><div class="stat-desc">Users report improved wellbeing</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">Platform Features</span>
+        <h2>Everything You Need to <span class="gradient-text">Break Free</span></h2>
+        <p>A complete digital wellness ecosystem powered by AI.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card glass" data-aos="fade-up" data-aos-delay="100"><div class="feature-icon fi-1"><i class="fas fa-clipboard-check"></i></div><h3>AI Assessment</h3><p>40-question assessment that profiles addiction type, severity, and behavioral patterns across 8 dimensions.</p><a href="pages/assessment.html" class="feature-link">Take Assessment <i class="fas fa-arrow-right"></i></a></div>
+        <div class="feature-card glass" data-aos="fade-up" data-aos-delay="150"><div class="feature-icon fi-2"><i class="fas fa-chart-bar"></i></div><h3>Behavioral Analytics</h3><p>Track screen time, mood trends, productivity, sleep quality, and focus duration with rich visualizations.</p><a href="pages/analytics.html" class="feature-link">View Analytics <i class="fas fa-arrow-right"></i></a></div>
+        <div class="feature-card glass" data-aos="fade-up" data-aos-delay="200"><div class="feature-icon fi-3"><i class="fas fa-route"></i></div><h3>Recovery Planner</h3><p>Personalized daily missions, weekly challenges, and structured detox plans tailored to your profile.</p><a href="pages/recovery.html" class="feature-link">See Plans <i class="fas fa-arrow-right"></i></a></div>
+        <div class="feature-card glass" data-aos="fade-up" data-aos-delay="250"><div class="feature-icon fi-1"><i class="fas fa-bullseye"></i></div><h3>Focus Mode</h3><p>Pomodoro timer, deep work sessions, ambient sounds, and distraction blocker simulation.</p><a href="pages/focus.html" class="feature-link">Focus Now <i class="fas fa-arrow-right"></i></a></div>
+        <div class="feature-card glass" data-aos="fade-up" data-aos-delay="300"><div class="feature-icon fi-2"><i class="fas fa-robot"></i></div><h3>NeuroBot AI</h3><p>24/7 AI wellness assistant for motivation, recovery guidance, and personalized productivity coaching.</p><a href="pages/dashboard.html" class="feature-link">Chat with NeuroBot <i class="fas fa-arrow-right"></i></a></div>
+        <div class="feature-card glass" data-aos="fade-up" data-aos-delay="350"><div class="feature-icon fi-3"><i class="fas fa-trophy"></i></div><h3>Gamification</h3><p>Earn XP, unlock badges, build streaks, and level up your recovery with daily rewards and challenges.</p><a href="pages/dashboard.html" class="feature-link">View Badges <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="timeline-section" id="timeline">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">The Journey</span>
+        <h2>Your <span class="gradient-text">Recovery Timeline</span></h2>
+        <p>A structured 21-day program designed by wellness experts and AI.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item" data-aos="fade-right" data-aos-delay="100">
+          <div class="timeline-marker"><span>Days 1–3</span></div>
+          <div class="timeline-content glass"><h4><i class="fas fa-clipboard-list"></i> Assessment & Baseline</h4><p>Complete your AI assessment, establish behavioral baselines, and receive your personalized recovery plan.</p></div>
+        </div>
+        <div class="timeline-item tl-right" data-aos="fade-left" data-aos-delay="200">
+          <div class="timeline-marker"><span>Days 4–7</span></div>
+          <div class="timeline-content glass"><h4><i class="fas fa-eye"></i> Awareness Phase</h4><p>Track patterns, identify triggers, start journaling, and begin mindfulness exercises with NeuroBot guidance.</p></div>
+        </div>
+        <div class="timeline-item" data-aos="fade-right" data-aos-delay="300">
+          <div class="timeline-marker"><span>Days 8–14</span></div>
+          <div class="timeline-content glass"><h4><i class="fas fa-tools"></i> Restructuring Phase</h4><p>Implement screen limits, build healthy habits, complete daily missions, and track your wellness scores.</p></div>
+        </div>
+        <div class="timeline-item tl-right" data-aos="fade-left" data-aos-delay="400">
+          <div class="timeline-marker"><span>Days 15–21</span></div>
+          <div class="timeline-content glass"><h4><i class="fas fa-star"></i> Mastery Phase</h4><p>Consolidate new habits, earn your Recovery Expert badge, and set long-term digital wellness goals.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">Success Stories</span>
+        <h2>Real People, <span class="gradient-text">Real Results</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card glass" data-aos="fade-up" data-aos-delay="100">
+          <div class="t-stars">★★★★★</div>
+          <p>"NeuroBalance completely transformed my relationship with my phone. I went from 9 hours to under 3 in just 3 weeks. NeuroBot felt like having a personal therapist."</p>
+          <div class="t-author"><div class="t-avatar">SM</div><div><strong>Sarah M.</strong><br><small>Software Engineer, 28</small></div></div>
+        </div>
+        <div class="testimonial-card glass featured" data-aos="fade-up" data-aos-delay="200">
+          <div class="t-stars">★★★★★</div>
+          <p>"The AI assessment pinpointed my exact problem — doom scrolling before bed. The recovery plan fixed my sleep in 10 days. I feel like a different person."</p>
+          <div class="t-author"><div class="t-avatar">JR</div><div><strong>James R.</strong><br><small>Student, 22</small></div></div>
+        </div>
+        <div class="testimonial-card glass" data-aos="fade-up" data-aos-delay="300">
+          <div class="t-stars">★★★★★</div>
+          <p>"The gamification kept me motivated. Earning badges and building streaks made recovery feel like a game I wanted to win. 45-day streak and counting!"</p>
+          <div class="t-author"><div class="t-avatar">AP</div><div><strong>Aisha P.</strong><br><small>Teacher, 34</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">FAQ</span>
+        <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item glass" data-aos="fade-up" data-aos-delay="100"><button class="faq-q" aria-expanded="false"><span>Is NeuroBalance free to use?</span><i class="fas fa-chevron-down"></i></button><div class="faq-a"><p>NeuroBalance offers a full-featured free tier with all core tools. Premium plans unlock advanced analytics, unlimited AI coaching, and detailed PDF reports.</p></div></div>
+        <div class="faq-item glass" data-aos="fade-up" data-aos-delay="150"><button class="faq-q" aria-expanded="false"><span>How does the AI assessment work?</span><i class="fas fa-chevron-down"></i></button><div class="faq-a"><p>Our assessment uses 40 clinically-inspired questions across 8 behavioral dimensions. The AI scores responses, generates a behavioral profile, and maps you to one of 5 risk levels.</p></div></div>
+        <div class="faq-item glass" data-aos="fade-up" data-aos-delay="200"><button class="faq-q" aria-expanded="false"><span>Is my data private and secure?</span><i class="fas fa-chevron-down"></i></button><div class="faq-a"><p>All data is stored locally in your browser's secure storage. No personal health data is transmitted to external servers. You have full control at all times.</p></div></div>
+        <div class="faq-item glass" data-aos="fade-up" data-aos-delay="250"><button class="faq-q" aria-expanded="false"><span>How long does recovery take?</span><i class="fas fa-chevron-down"></i></button><div class="faq-a"><p>Our core program is 21 days. Most users notice significant improvements within 7 days. Full habit restructuring typically takes 60–90 days depending on severity.</p></div></div>
+        <div class="faq-item glass" data-aos="fade-up" data-aos-delay="300"><button class="faq-q" aria-expanded="false"><span>Can NeuroBalance replace professional therapy?</span><i class="fas fa-chevron-down"></i></button><div class="faq-a"><p>NeuroBalance is a wellness support tool, not a medical treatment. For severe addiction or mental health concerns, we always recommend consulting a licensed professional.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box glass" data-aos="zoom-in">
+        <h2>Ready to <span class="gradient-text">Reclaim Your Life?</span></h2>
+        <p>Join 50,000+ people who have transformed their digital habits with NeuroBalance.</p>
+        <div class="cta-actions">
+          <a href="pages/register.html" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> Start Free Today</a>
+          <a href="pages/assessment.html" class="btn btn-ghost btn-lg"><i class="fas fa-clipboard-check"></i> Take Assessment</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a>
+          <p>AI-powered digital wellness platform helping you build a healthier relationship with technology.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Platform</h4><ul><li><a href="pages/dashboard.html">Dashboard</a></li><li><a href="pages/assessment.html">Assessment</a></li><li><a href="pages/focus.html">Focus Mode</a></li><li><a href="pages/recovery.html">Recovery Plan</a></li><li><a href="pages/analytics.html">Analytics</a></li></ul></div>
+        <div class="footer-col"><h4>Resources</h4><ul><li><a href="#">Blog</a></li><li><a href="#">Research</a></li><li><a href="#">Help Center</a></li><li><a href="#">Community</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:hello@neurobalance.app"><i class="fas fa-envelope"></i> hello@neurobalance.app</a></li><li><a href="#"><i class="fas fa-map-marker-alt"></i> Chennai</a></li><li><a href="#"><i class="fas fa-phone"></i> +91 6302372693</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 NeuroBalance. All rights reserved.</p>
+        <div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

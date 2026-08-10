@@ -1,0 +1,252 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – NeuroBalance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css"/><link rel="stylesheet" href="../css/animations.css"/><link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen"><div class="loader-content"><div class="loader-logo"><div class="loader-icon"><i class="fas fa-brain"></i></div><span>NeuroBalance</span></div><div class="loader-bar"><div class="loader-fill"></div></div></div></div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a>
+        <button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sb-avatar">U</div>
+        <div class="user-info">
+          <strong class="sidebar-username">User</strong>
+          <small class="sidebar-email">user@example.com</small>
+          <div class="user-level"><i class="fas fa-star"></i> <span class="sidebar-level">Level 1</span></div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-label">Main</div>
+          <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+          <a href="assessment.html" class="nav-item"><i class="fas fa-clipboard-check"></i> Assessment</a>
+          <a href="analytics.html" class="nav-item"><i class="fas fa-chart-bar"></i> Analytics</a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Recovery</div>
+          <a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a>
+          <a href="focus.html" class="nav-item"><i class="fas fa-bullseye"></i> Focus Mode</a>
+          <a href="journal.html" class="nav-item"><i class="fas fa-book-open"></i> Journal</a>
+          <a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Brain Training</div>
+          <a href="neurogames.html" class="nav-item"><i class="fas fa-gamepad"></i> NeuroGames <span class="nav-badge" style="background:linear-gradient(135deg,#6366F1,#06B6D4);font-size:0.55rem;padding:2px 5px;">NEW</span></a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Wellness</div>
+          <a href="reports.html" class="nav-item"><i class="fas fa-file-alt"></i> Reports</a>
+          <a href="emergency.html" class="nav-item"><i class="fas fa-heartbeat"></i> Emergency Center</a>
+        </div>
+                <div class="nav-section">
+          <div class="nav-section-label">Life Modules</div>
+          <a href="skillsprint.html" class="nav-item"><i class="fas fa-bolt"></i> SkillSprint</a>
+          <a href="moodcanvas.html" class="nav-item"><i class="fas fa-palette"></i> MoodCanvas</a>
+          <a href="mindgarden.html" class="nav-item"><i class="fas fa-seedling"></i> MindGarden</a>
+          <a href="dreambuilder.html" class="nav-item"><i class="fas fa-star"></i> DreamBuilder</a>
+          <a href="neurofitness.html" class="nav-item"><i class="fas fa-dumbbell"></i> NeuroFitness</a>
+          <a href="bookverse.html" class="nav-item"><i class="fas fa-book"></i> BookVerse</a>
+          <a href="mindlab.html" class="nav-item"><i class="fas fa-flask"></i> MindLab</a>
+          <a href="neuropet.html" class="nav-item"><i class="fas fa-paw"></i> NeuroPet</a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Account</div>
+          <a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+          <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+        <div>
+          <div class="topbar-title">Dashboard</div>
+          <div class="topbar-subtitle" id="topbar-date"></div>
+        </div>
+        <div class="topbar-spacer"></div>
+        <div class="topbar-actions">
+          <button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon" id="theme-icon"></i></button>
+          <button class="notif-btn" id="notif-btn">
+            <i class="fas fa-bell"></i>
+            <div class="notif-dot" id="notif-dot" style="display:none"></div>
+          </button>
+          <a href="profile.html" class="user-avatar" id="topbar-avatar" style="width:36px;height:36px;font-size:0.8rem;text-decoration:none;">U</a>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <!-- Daily Quote -->
+        <div class="glass" style="padding:16px 24px;border-radius:var(--radius);margin-bottom:24px;display:flex;align-items:center;gap:12px;border-left:3px solid var(--primary);">
+          <i class="fas fa-lightbulb" style="color:var(--warning);font-size:1.2rem;"></i>
+          <p style="margin:0;font-style:italic;color:var(--text-muted);" id="daily-quote"></p>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Stat Cards -->
+          <div class="col-3">
+            <div class="stat-card-dash c-primary">
+              <div class="sc-header"><div class="sc-icon c-primary"><i class="fas fa-clock"></i></div><span class="sc-trend down"><i class="fas fa-arrow-down"></i> 12%</span></div>
+              <div class="sc-value" id="sc-screen">5.2h</div>
+              <div class="sc-label">Daily Screen Time</div>
+            </div>
+          </div>
+          <div class="col-3">
+            <div class="stat-card-dash c-secondary">
+              <div class="sc-header"><div class="sc-icon c-secondary"><i class="fas fa-heart"></i></div><span class="sc-trend up"><i class="fas fa-arrow-up"></i> 8%</span></div>
+              <div class="sc-value" id="sc-wellness">72</div>
+              <div class="sc-label">Wellness Score</div>
+            </div>
+          </div>
+          <div class="col-3">
+            <div class="stat-card-dash c-accent">
+              <div class="sc-header"><div class="sc-icon c-accent"><i class="fas fa-bullseye"></i></div><span class="sc-trend up"><i class="fas fa-arrow-up"></i> 15%</span></div>
+              <div class="sc-value" id="sc-focus">85</div>
+              <div class="sc-label">Focus Score</div>
+            </div>
+          </div>
+          <div class="col-3">
+            <div class="stat-card-dash c-warning">
+              <div class="sc-header"><div class="sc-icon c-warning"><i class="fas fa-moon"></i></div><span class="sc-trend up"><i class="fas fa-arrow-up"></i> 5%</span></div>
+              <div class="sc-value" id="sc-sleep">7.5h</div>
+              <div class="sc-label">Sleep Score</div>
+            </div>
+          </div>
+
+          <!-- Screen Time Chart -->
+          <div class="col-8">
+            <div class="chart-card">
+              <div class="chart-card-header">
+                <h3><i class="fas fa-chart-line" style="color:var(--primary)"></i> Weekly Screen Time</h3>
+                <select class="form-select" style="width:auto;padding:6px 12px;font-size:0.8rem;">
+                  <option>Last 7 days</option><option>Last 30 days</option>
+                </select>
+              </div>
+              <canvas id="screenChart" height="200"></canvas>
+            </div>
+          </div>
+
+          <!-- Streak -->
+          <div class="col-4">
+            <div class="streak-card">
+              <div class="streak-fire">🔥</div>
+              <div class="streak-num" id="streak-num">0</div>
+              <div class="streak-label">Day Streak</div>
+              <div style="margin-top:16px;display:flex;gap:6px;justify-content:center;" id="streak-dots"></div>
+            </div>
+          </div>
+
+          <!-- Progress Rings -->
+          <div class="col-4">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-circle-notch" style="color:var(--secondary)"></i> Recovery Scores</h3></div>
+              <div class="ring-group" id="ring-group"></div>
+            </div>
+          </div>
+
+          <!-- Mood Tracker -->
+          <div class="col-4">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-smile" style="color:var(--warning)"></i> Today's Mood</h3></div>
+              <div class="mood-grid" id="mood-grid">
+                <button class="mood-btn" data-mood="happy"><span class="mood-emoji">😊</span>Happy</button>
+                <button class="mood-btn" data-mood="calm"><span class="mood-emoji">😌</span>Calm</button>
+                <button class="mood-btn" data-mood="stressed"><span class="mood-emoji">😤</span>Stressed</button>
+                <button class="mood-btn" data-mood="tired"><span class="mood-emoji">😴</span>Tired</button>
+                <button class="mood-btn" data-mood="anxious"><span class="mood-emoji">😰</span>Anxious</button>
+                <button class="mood-btn" data-mood="motivated"><span class="mood-emoji">💪</span>Motivated</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- App Usage Pie -->
+          <div class="col-4">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-chart-pie" style="color:var(--accent)"></i> App Categories</h3></div>
+              <canvas id="appChart" height="200"></canvas>
+            </div>
+          </div>
+
+          <!-- Daily Missions -->
+          <div class="col-8">
+            <div class="mission-card">
+              <div class="chart-card-header">
+                <h3><i class="fas fa-tasks" style="color:var(--primary)"></i> Today's Missions</h3>
+                <span id="mission-progress" style="font-size:0.8rem;color:var(--text-muted)">0/5 done</span>
+              </div>
+              <div id="missions-list"></div>
+            </div>
+          </div>
+
+          <!-- XP & Level -->
+          <div class="col-4">
+            <div class="chart-card" style="text-align:center;">
+              <div class="chart-card-header" style="justify-content:center;"><h3><i class="fas fa-star" style="color:var(--warning)"></i> Your Progress</h3></div>
+              <div id="xp-level-display"></div>
+            </div>
+          </div>
+
+          <!-- Badges -->
+          <div class="col-8">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-trophy" style="color:var(--warning)"></i> Achievements</h3></div>
+              <div class="badge-grid" id="badge-grid"></div>
+            </div>
+          </div>
+
+          <!-- Mood Heatmap -->
+          <div class="col-12">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-th" style="color:var(--secondary)"></i> Activity Heatmap (Last 30 days)</h3></div>
+              <div id="heatmap" style="display:flex;gap:4px;flex-wrap:wrap;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NeuroBot FAB -->
+  <button class="neurobot-fab" id="neurobot-fab" aria-label="Open NeuroBot">
+    <div class="fab-pulse"></div>
+    <i class="fas fa-robot"></i>
+  </button>
+  <div class="neurobot-panel" id="neurobot-panel">
+    <div class="bot-header">
+      <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+      <div class="bot-info"><strong>NeuroBot</strong><small>Your AI wellness coach</small></div>
+      <div class="bot-status" style="margin-left:auto;"><div class="bot-online"></div><small style="color:var(--text-muted);font-size:0.75rem;">Online</small></div>
+      <button onclick="document.getElementById('neurobot-panel').classList.remove('open')" style="background:none;border:none;color:var(--text-muted);cursor:pointer;margin-left:8px;"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="bot-messages" id="bot-messages"></div>
+    <div class="bot-input-area">
+      <input class="bot-input" id="bot-input" placeholder="Ask NeuroBot anything..." />
+      <button class="bot-send" id="bot-send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

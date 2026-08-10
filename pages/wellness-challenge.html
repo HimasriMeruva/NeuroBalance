@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Camera Wellness Challenge – NeuroBalance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/main.css"/>
+<link rel="stylesheet" href="../css/animations.css"/>
+<link rel="stylesheet" href="../css/dashboard.css"/>
+<link rel="stylesheet" href="../css/features.css"/>
+<link rel="stylesheet" href="../css/visionfit.css"/>
+<link rel="stylesheet" href="../css/wellness-challenge.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div id="loading-screen" class="loading-screen">
+  <div class="loader-content">
+    <div class="loader-logo"><div class="loader-icon"><i class="fas fa-star"></i></div><span>Wellness Challenge</span></div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a>
+    <button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="sidebar-user">
+    <div class="user-avatar" id="sb-avatar">U</div>
+    <div class="user-info"><strong class="sidebar-username">User</strong><small class="sidebar-email">user@app.com</small><div class="user-level"><i class="fas fa-star"></i> <span class="sidebar-level">Level 1</span></div></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section"><div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="assessment.html" class="nav-item"><i class="fas fa-clipboard-check"></i> Assessment</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Recovery</div>
+      <a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a>
+      <a href="focus.html" class="nav-item"><i class="fas fa-bullseye"></i> Focus Mode</a>
+      <a href="journal.html" class="nav-item"><i class="fas fa-book-open"></i> Journal</a>
+      <a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Brain Training</div>
+      <a href="neurogames.html" class="nav-item"><i class="fas fa-gamepad"></i> NeuroGames</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Life Modules</div>
+      <a href="skillsprint.html" class="nav-item"><i class="fas fa-bolt"></i> SkillSprint</a>
+      <a href="moodcanvas.html" class="nav-item"><i class="fas fa-palette"></i> MoodCanvas</a>
+      <a href="mindgarden.html" class="nav-item"><i class="fas fa-seedling"></i> MindGarden</a>
+      <a href="dreambuilder.html" class="nav-item"><i class="fas fa-star"></i> DreamBuilder</a>
+      <a href="neurofitness.html" class="nav-item"><i class="fas fa-dumbbell"></i> NeuroFitness</a>
+      <a href="bookverse.html" class="nav-item"><i class="fas fa-book"></i> BookVerse</a>
+      <a href="mindlab.html" class="nav-item"><i class="fas fa-flask"></i> MindLab</a>
+      <a href="neuropet.html" class="nav-item"><i class="fas fa-paw"></i> NeuroPet</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">AI Vision</div>
+      <a href="visionfit.html" class="nav-item"><i class="fas fa-eye"></i> Vision AI Fitness</a>
+      <a href="wellness-challenge.html" class="nav-item active"><i class="fas fa-star"></i> Wellness Challenge</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Account</div>
+      <a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+      <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);width:100%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+</aside>
+
+<div class="main-content">
+  <header class="topbar">
+    <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+    <div>
+      <div class="topbar-title">⭐ Camera Wellness Challenge</div>
+      <div class="topbar-subtitle">6 interactive camera-powered wellness challenges</div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-actions">
+      <div class="wc-score-pill"><i class="fas fa-star"></i> <span id="total-score">0</span> pts</div>
+      <div class="wc-cam-pill" id="cam-pill"><span class="wc-cam-dot" id="cam-dot"></span><span id="cam-pill-text">Camera Off</span></div>
+      <button class="btn btn-primary btn-sm" id="enable-cam-btn" onclick="WC.enableCamera()"><i class="fas fa-video"></i> Enable Camera</button>
+      <button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon" id="theme-icon"></i></button>
+    </div>
+  </header>
+
+  <div style="padding:24px;max-width:1280px;">
+
+    <!-- Hero -->
+    <div class="wc-hero">
+      <div class="wc-hero-mesh"></div>
+      <div class="wc-hero-inner">
+        <div>
+          <div class="wc-hero-badge"><i class="fas fa-star"></i> CAMERA WELLNESS CHALLENGE</div>
+          <h1>6 Live Camera Challenges</h1>
+          <p>Your webcam detects your movements in real time. Complete each challenge to earn XP, badges, and wellness points. All processing is 100% local — nothing is stored or uploaded.</p>
+          <div class="wc-hero-chips">
+            <span><i class="fas fa-lock"></i> 100% Private</span>
+            <span><i class="fas fa-brain"></i> AI-Powered</span>
+            <span><i class="fas fa-trophy"></i> Earn Badges</span>
+            <span><i class="fas fa-bolt"></i> Earn XP</span>
+          </div>
+        </div>
+        <div class="wc-hero-score-ring">
+          <svg viewBox="0 0 140 140" width="140" height="140">
+            <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+            <circle id="score-ring" cx="70" cy="70" r="58" fill="none" stroke="url(#wcGrad)" stroke-width="10"
+              stroke-dasharray="364" stroke-dashoffset="364" stroke-linecap="round"
+              transform="rotate(-90 70 70)" style="transition:stroke-dashoffset 1s ease"/>
+            <defs><linearGradient id="wcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#F43F5E"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="wc-ring-center">
+            <span id="ring-score">0</span>
+            <small>/ 600 pts</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress bar across all challenges -->
+    <div class="wc-overall-progress">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:0.85rem;font-weight:700;color:var(--text);">Overall Challenge Progress</span>
+        <span class="wc-score-pill" id="challenges-done">0/6 Complete</span>
+      </div>
+      <div class="wc-progress-track"><div class="wc-progress-fill" id="overall-progress" style="width:0%"></div></div>
+    </div>
+
+    <!-- Challenge Grid (3×2) -->
+    <div class="wc-challenge-grid" id="challenge-grid"></div>
+
+    <!-- Active Challenge Fullscreen Panel -->
+    <div class="wc-active-panel hidden" id="active-panel">
+      <div class="wc-ap-header">
+        <div class="wc-ap-left">
+          <div class="wc-ap-emoji" id="ap-emoji">🧘</div>
+          <div>
+            <div class="wc-ap-title" id="ap-title">Challenge</div>
+            <div class="wc-ap-sub" id="ap-sub">Get ready...</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="WC.closeChallenge()"><i class="fas fa-times"></i> Exit</button>
+      </div>
+
+      <!-- Camera + overlay -->
+      <div class="wc-cam-panel">
+        <div class="wc-cam-container" id="wc-cam-container">
+          <video id="wc-video" autoplay muted playsinline></video>
+          <canvas id="wc-canvas"></canvas>
+
+          <!-- No camera placeholder -->
+          <div class="wc-no-cam" id="wc-no-cam">
+            <i class="fas fa-video-slash"></i>
+            <p>Camera required for this challenge</p>
+            <button class="btn btn-primary" onclick="WC.enableCamera()"><i class="fas fa-video"></i> Enable Camera</button>
+          </div>
+
+          <!-- Detection overlay -->
+          <div class="wc-detection-overlay" id="detection-overlay">
+            <div class="wc-detect-ring" id="detect-ring">
+              <svg viewBox="0 0 100 100" width="100" height="100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/>
+                <circle id="detect-ring-fill" cx="50" cy="50" r="42" fill="none" stroke="#10B981" stroke-width="6"
+                  stroke-dasharray="263" stroke-dashoffset="263" stroke-linecap="round"
+                  transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 0.3s linear"/>
+              </svg>
+              <span id="detect-ring-val">0%</span>
+            </div>
+          </div>
+
+          <!-- Live AI feedback strip -->
+          <div class="wc-feedback-strip" id="feedback-strip">
+            <i class="fas fa-robot"></i>
+            <span id="feedback-strip-text">Enable camera to start</span>
+          </div>
+
+          <!-- Completion flash -->
+          <div class="wc-complete-flash hidden" id="complete-flash">
+            <div class="wc-flash-icon">✅</div>
+            <div class="wc-flash-text" id="flash-text">Challenge Complete!</div>
+          </div>
+        </div>
+
+        <!-- Right: instructions + timer -->
+        <div class="wc-challenge-controls">
+          <!-- Step instructions -->
+          <div class="wc-steps-card">
+            <div class="wc-steps-title"><i class="fas fa-list-check"></i> Instructions</div>
+            <div class="wc-steps-list" id="steps-list"></div>
+          </div>
+
+          <!-- Timer ring -->
+          <div class="wc-timer-section">
+            <div class="wc-timer-ring-wrap">
+              <svg viewBox="0 0 100 100" width="100" height="100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="7"/>
+                <circle id="ch-timer-ring" cx="50" cy="50" r="42" fill="none" stroke="#6366F1" stroke-width="7"
+                  stroke-dasharray="263" stroke-dashoffset="0" stroke-linecap="round"
+                  transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 0.5s linear"/>
+              </svg>
+              <div class="wc-timer-center">
+                <span id="ch-timer">0</span>
+                <small id="ch-timer-unit">sec</small>
+              </div>
+            </div>
+            <div class="wc-timer-state-label" id="ch-state-label">Waiting</div>
+          </div>
+
+          <!-- Progress -->
+          <div class="wc-ch-progress">
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);margin-bottom:5px;">
+              <span>Progress</span><span id="ch-progress-pct">0%</span>
+            </div>
+            <div class="wc-progress-track"><div class="wc-ch-progress-fill" id="ch-progress-fill" style="width:0%"></div></div>
+          </div>
+
+          <!-- Metrics row -->
+          <div class="wc-metrics-row" id="metrics-row"></div>
+
+          <!-- Controls -->
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <button class="btn btn-primary" id="ch-start-btn" onclick="WC.startChallenge()" style="flex:1;"><i class="fas fa-play"></i> Start</button>
+            <button class="btn btn-ghost" id="ch-stop-btn" onclick="WC.stopChallenge()" disabled><i class="fas fa-stop"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Completed summary -->
+    <div class="wc-all-done-banner hidden" id="all-done-banner">
+      <div class="wc-all-done-emoji">🏆</div>
+      <h2>All Challenges Complete!</h2>
+      <p>You've earned <strong id="final-score">0</strong> wellness points and unlocked <strong id="final-badges">0</strong> badges!</p>
+      <div class="wc-all-done-actions">
+        <button class="btn btn-primary btn-lg" onclick="WC.resetAll()"><i class="fas fa-redo"></i> Try Again</button>
+        <a href="dashboard.html" class="btn btn-ghost btn-lg"><i class="fas fa-home"></i> Dashboard</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /app-shell -->
+<script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/wellness-challenge.js"></script>
+</body></html>

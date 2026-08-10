@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>BookVerse – NeuroBalance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+<link rel="stylesheet" href="../css/animations.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="../css/features.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a>
+      <button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar">U</div>
+      <div class="user-info"><strong class="sidebar-username">User</strong><small class="sidebar-email">user@example.com</small><div class="user-level"><i class="fas fa-star"></i><span class="sidebar-level">Level 1</span></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section"><div class="nav-section-label">Main</div>
+        <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="assessment.html" class="nav-item"><i class="fas fa-clipboard-check"></i> Assessment</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Recovery</div>
+        <a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a>
+        <a href="focus.html" class="nav-item"><i class="fas fa-bullseye"></i> Focus Mode</a>
+        <a href="journal.html" class="nav-item"><i class="fas fa-book-open"></i> Journal</a>
+        <a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Brain Training</div>
+        <a href="neurogames.html" class="nav-item"><i class="fas fa-gamepad"></i> NeuroGames</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Life Modules</div>
+        <a href="skillsprint.html" class="nav-item"><i class="fas fa-bolt"></i> SkillSprint</a>
+        <a href="moodcanvas.html" class="nav-item"><i class="fas fa-palette"></i> MoodCanvas</a>
+        <a href="mindgarden.html" class="nav-item"><i class="fas fa-seedling"></i> MindGarden</a>
+        <a href="dreambuilder.html" class="nav-item"><i class="fas fa-star"></i> DreamBuilder</a>
+        <a href="neurofitness.html" class="nav-item"><i class="fas fa-dumbbell"></i> NeuroFitness</a>
+        <a href="bookverse.html" class="nav-item active"><i class="fas fa-book"></i> BookVerse</a>
+        <a href="mindlab.html" class="nav-item"><i class="fas fa-flask"></i> MindLab</a>
+        <a href="neuropet.html" class="nav-item"><i class="fas fa-paw"></i> NeuroPet</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">AI Vision</div>
+        <a href="visionfit.html" class="nav-item"><i class="fas fa-eye"></i> Vision AI Fitness <span style="font-size:0.55rem;background:linear-gradient(135deg,#6366F1,#10B981);color:#fff;padding:2px 5px;border-radius:4px;margin-left:4px;">NEW</span></a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Account</div>
+        <a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+        <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);width:100%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+      <div><div class="topbar-title">📚 BookVerse</div><div class="topbar-subtitle">Read more, scroll less</div></div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-sm" id="read-timer-btn" onclick="BookVerse.toggleReadTimer()"><i class="fas fa-clock"></i> <span id="read-timer-display">Start Timer</span></button>
+        <button class="btn btn-primary btn-sm" onclick="BookVerse.addQuote()"><i class="fas fa-quote-right"></i> Save Quote</button>
+      </div>
+    </div>
+
+    <div style="padding:24px;max-width:1100px;">
+      <div class="feature-hero" style="background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(99,102,241,0.1));">
+        <div class="feature-hero-badge"><i class="fas fa-book"></i> BOOK VERSE</div>
+        <h1>Replace Scrolling with Reading</h1>
+        <p>30 minutes of reading instead of social media gives you 182 hours of knowledge per year</p>
+        <div style="margin-top:14px;padding:12px 16px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);border-radius:10px;display:inline-block;">
+          <span style="color:var(--warning);font-size:0.85rem;font-weight:600;" id="anti-scroll-msg">📵 Instead of 30min scrolling right now, read one chapter. Your brain will thank you.</span>
+        </div>
+        <div class="feature-hero-icon"><i class="fas fa-book-open"></i></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="feat-stat-row">
+        <div class="feat-stat"><div class="feat-stat-value" id="books-read">0</div><div class="feat-stat-label">Books Read</div></div>
+        <div class="feat-stat"><div class="feat-stat-value" id="total-pages">0</div><div class="feat-stat-label">Pages Read</div></div>
+        <div class="feat-stat"><div class="feat-stat-value" id="reading-hours">0</div><div class="feat-stat-label">Hours Read</div></div>
+        <div class="feat-stat"><div class="feat-stat-value" id="read-streak-val">0</div><div class="feat-stat-label">Day Streak 🔥</div></div>
+      </div>
+
+      <!-- Reading goal + Currently reading -->
+      <div class="feat-grid-2" style="margin-bottom:24px;">
+        <div class="feat-card">
+          <div class="feat-card-header">
+            <span class="feat-card-title">🎯 Reading Goal</span>
+            <span class="feat-xp-pill" id="daily-challenge-status">0/20 min today</span>
+          </div>
+          <div class="feat-progress" style="margin-bottom:14px;">
+            <div class="feat-progress-label"><span>Daily Goal (20 min)</span><span id="goal-pct">0%</span></div>
+            <div class="feat-progress-track"><div class="feat-progress-fill green" id="goal-progress" style="width:0%"></div></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <div style="flex:1;"><label class="form-label">Pages/day goal</label><input type="number" class="form-input" id="pages-goal" min="1" max="200" value="20" oninput="BookVerse.updateGoal()"/></div>
+            <div style="flex:1;"><label class="form-label">Books/month goal</label><input type="number" class="form-input" id="books-goal" min="1" max="20" value="2" oninput="BookVerse.updateGoal()"/></div>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-header"><span class="feat-card-title">📖 Currently Reading</span></div>
+          <div id="currently-reading">
+            <p style="font-size:0.82rem;color:var(--text-muted);">Select a book to start reading</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mood-based recommendations -->
+      <div class="feat-card" style="margin-bottom:24px;">
+        <div class="feat-card-header"><span class="feat-card-title">✨ Mood-Based Recommendations</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button class="btn btn-ghost btn-sm" onclick="BookVerse.recommendByMood('stressed')">😰 Stressed</button>
+          <button class="btn btn-ghost btn-sm" onclick="BookVerse.recommendByMood('curious')">🤔 Curious</button>
+          <button class="btn btn-ghost btn-sm" onclick="BookVerse.recommendByMood('motivated')">💪 Motivated</button>
+          <button class="btn btn-ghost btn-sm" onclick="BookVerse.recommendByMood('sad')">😢 Sad</button>
+          <button class="btn btn-ghost btn-sm" onclick="BookVerse.recommendByMood('bored')">😐 Bored</button>
+        </div>
+        <div id="mood-recommendation" style="padding:12px;background:var(--bg-3);border-radius:10px;font-size:0.83rem;color:var(--text-muted);">Select how you feel for a book recommendation</div>
+      </div>
+
+      <!-- Bookshelf -->
+      <div class="feat-card-header" style="margin-bottom:14px;"><span class="feat-card-title" style="font-size:1.1rem;font-weight:700;">📚 Virtual Bookshelf</span></div>
+      <div class="bookshelf" id="bookshelf"></div>
+
+      <!-- Genre chart + Quotes -->
+      <div class="feat-grid-2" style="margin-top:24px;">
+        <div class="feat-card">
+          <div class="feat-card-header"><span class="feat-card-title">📊 Genre Preferences</span></div>
+          <canvas id="genre-chart" height="200"></canvas>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-header"><span class="feat-card-title">💬 Saved Quotes</span></div>
+          <div id="quotes-list" class="scroll-list" style="max-height:200px;"></div>
+          <div style="margin-top:12px;">
+            <textarea class="form-textarea" id="quote-input" rows="2" placeholder="Paste a memorable quote here..." style="min-height:60px;"></textarea>
+            <input class="form-input" id="quote-book" placeholder="Book name" style="margin-top:8px;"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Book detail modal -->
+<div class="feat-modal-backdrop" id="book-modal">
+  <div class="feat-modal" style="max-width:600px;">
+    <div class="feat-modal-header">
+      <span class="feat-modal-title" id="book-modal-title">Book Details</span>
+      <button class="feat-modal-close" onclick="document.getElementById('book-modal').classList.remove('open')"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="book-modal-body"></div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/bookverse.js"></script>
+</body>
+</html>

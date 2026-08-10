@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NeuroFitness Vision AI – NeuroBalance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/main.css"/>
+<link rel="stylesheet" href="../css/animations.css"/>
+<link rel="stylesheet" href="../css/dashboard.css"/>
+<link rel="stylesheet" href="../css/features.css"/>
+<link rel="stylesheet" href="../css/visionfit.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div id="loading-screen" class="loading-screen">
+  <div class="loader-content">
+    <div class="loader-logo"><div class="loader-icon"><i class="fas fa-brain"></i></div><span>Vision AI</span></div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a>
+    <button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="sidebar-user">
+    <div class="user-avatar" id="sb-avatar">U</div>
+    <div class="user-info"><strong class="sidebar-username">User</strong><small class="sidebar-email">user@app.com</small><div class="user-level"><i class="fas fa-star"></i> <span class="sidebar-level">Level 1</span></div></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section"><div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="assessment.html" class="nav-item"><i class="fas fa-clipboard-check"></i> Assessment</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Recovery</div>
+      <a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a>
+      <a href="focus.html" class="nav-item"><i class="fas fa-bullseye"></i> Focus Mode</a>
+      <a href="journal.html" class="nav-item"><i class="fas fa-book-open"></i> Journal</a>
+      <a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Brain Training</div>
+      <a href="neurogames.html" class="nav-item"><i class="fas fa-gamepad"></i> NeuroGames</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Life Modules</div>
+      <a href="skillsprint.html" class="nav-item"><i class="fas fa-bolt"></i> SkillSprint</a>
+      <a href="moodcanvas.html" class="nav-item"><i class="fas fa-palette"></i> MoodCanvas</a>
+      <a href="mindgarden.html" class="nav-item"><i class="fas fa-seedling"></i> MindGarden</a>
+      <a href="dreambuilder.html" class="nav-item"><i class="fas fa-star"></i> DreamBuilder</a>
+      <a href="neurofitness.html" class="nav-item"><i class="fas fa-dumbbell"></i> NeuroFitness</a>
+      <a href="bookverse.html" class="nav-item"><i class="fas fa-book"></i> BookVerse</a>
+      <a href="mindlab.html" class="nav-item"><i class="fas fa-flask"></i> MindLab</a>
+      <a href="neuropet.html" class="nav-item"><i class="fas fa-paw"></i> NeuroPet</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">AI Vision</div>
+      <a href="visionfit.html" class="nav-item active"><i class="fas fa-eye"></i> Vision AI Fitness</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Account</div>
+      <a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+      <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);width:100%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+</aside>
+
+<div class="main-content">
+  <header class="topbar">
+    <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+    <div><div class="topbar-title">?? NeuroFitness Vision AI</div><div class="topbar-subtitle">Camera-guided AI exercise coaching</div></div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-actions">
+      <div class="vf2-cam-pill" id="cam-pill"><span class="vf2-cam-dot" id="cam-dot"></span><span id="cam-pill-text">Camera Off</span></div>
+      <button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon" id="theme-icon"></i></button>
+    </div>
+  </header>
+
+  <div class="vf2-layout" id="main-layout">
+
+    <!-- --- LEFT PANEL: Camera + Stats --- -->
+    <div class="vf2-left">
+
+      <!-- Camera Card -->
+      <div class="vf2-cam-card glass" id="cam-card">
+        <!-- States: permission / loading / active -->
+        <div class="vf2-cam-state" id="state-permission">
+          <div class="vf2-perm-icon"><i class="fas fa-video"></i></div>
+          <h3>Enable Camera to Start</h3>
+          <p>Your camera is processed entirely on your device.<br>No video is stored or uploaded.</p>
+          <div class="vf2-perm-badges">
+            <span><i class="fas fa-lock"></i> 100% Local</span>
+            <span><i class="fas fa-eye-slash"></i> Never Stored</span>
+            <span><i class="fas fa-shield-alt"></i> Private</span>
+          </div>
+          <button class="btn btn-primary btn-lg" id="enable-cam-btn" onclick="VF.enableCamera()">
+            <i class="fas fa-video"></i> Enable Camera
+          </button>
+          <div class="vf2-perm-denied hidden" id="perm-denied">
+            <i class="fas fa-exclamation-triangle"></i>
+            Camera access was denied. Please allow camera access in your browser settings, then
+            <button onclick="VF.enableCamera()" style="background:none;border:none;color:var(--primary-light);cursor:pointer;font-weight:700;text-decoration:underline;font-family:inherit;">try again</button>.
+          </div>
+        </div>
+
+        <div class="vf2-cam-state hidden" id="state-loading">
+          <div class="vf2-loader-ring"></div>
+          <p>Initializing camera...</p>
+        </div>
+
+        <!-- Live feed (hidden until active) -->
+        <div class="vf2-cam-live hidden" id="state-live">
+          <video id="vf-video" autoplay muted playsinline></video>
+          <canvas id="vf-canvas"></canvas>
+
+          <!-- Person detection banner -->
+          <div class="vf2-detect-banner" id="detect-banner">
+            <span id="detect-icon" class="vf2-detect-icon">??</span>
+            <span id="detect-text">Scanning for person...</span>
+          </div>
+
+          <!-- Timer state badge -->
+          <div class="vf2-timer-badge" id="timer-badge">
+            <span class="vf2-timer-dot" id="timer-dot"></span>
+            <span id="timer-badge-text">Waiting</span>
+          </div>
+
+          <!-- Live feedback -->
+          <div class="vf2-live-feedback" id="live-feedback">
+            <i class="fas fa-robot"></i>
+            <span id="feedback-text">Enable camera and select an exercise</span>
+          </div>
+
+          <!-- Camera stop -->
+          <button class="vf2-stop-cam-btn" id="stop-cam-btn" onclick="VF.stopCamera()">
+            <i class="fas fa-stop-circle"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Session Stats -->
+      <div class="vf2-stats-row" id="session-stats">
+        <div class="vf2-stat-chip"><span class="vf2-stat-val" id="stat-time">0:00</span><span class="vf2-stat-lbl">Active Time</span></div>
+        <div class="vf2-stat-chip"><span class="vf2-stat-val" id="stat-reps">0</span><span class="vf2-stat-lbl">Reps</span></div>
+        <div class="vf2-stat-chip"><span class="vf2-stat-val" id="stat-acc">—</span><span class="vf2-stat-lbl">Accuracy</span></div>
+        <div class="vf2-stat-chip"><span class="vf2-stat-val" id="stat-cal">0</span><span class="vf2-stat-lbl">Calories</span></div>
+      </div>
+    </div>
+
+    <!-- --- RIGHT PANEL: Exercise Controls --- -->
+    <div class="vf2-right">
+
+      <!-- Exercise Picker -->
+      <div class="feat-card" id="exercise-selector-card">
+        <div class="feat-card-header"><span class="feat-card-title"><i class="fas fa-dumbbell" style="color:var(--primary)"></i> Select Exercise</span></div>
+        <div class="vf2-ex-grid" id="ex-grid"></div>
+      </div>
+
+      <!-- Active Exercise Panel -->
+      <div class="feat-card" id="active-panel">
+        <div class="vf2-active-header">
+          <div>
+            <div class="vf2-active-title" id="active-title">No exercise selected</div>
+            <div class="vf2-active-sub" id="active-sub">Select an exercise to begin</div>
+          </div>
+          <div class="vf2-active-emoji" id="active-emoji">???</div>
+        </div>
+
+        <!-- Progress ring + reps -->
+        <div class="vf2-progress-section">
+          <div class="vf2-ring-wrap">
+            <svg class="vf2-ring-svg" viewBox="0 0 120 120">
+              <circle class="vf2-ring-bg" cx="60" cy="60" r="50"/>
+              <circle class="vf2-ring-fill" id="progress-ring" cx="60" cy="60" r="50"
+                stroke-dasharray="314" stroke-dashoffset="314"/>
+            </svg>
+            <div class="vf2-ring-center">
+              <span class="vf2-ring-pct" id="ring-pct">0%</span>
+              <span class="vf2-ring-lbl">Progress</span>
+            </div>
+          </div>
+          <div class="vf2-rep-display">
+            <div class="vf2-rep-count">
+              <span id="current-rep">0</span><span class="vf2-rep-sep">/</span><span id="total-rep">—</span>
+            </div>
+            <div class="vf2-rep-label">Repetitions</div>
+            <div class="vf2-accuracy-bar-wrap">
+              <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);margin-bottom:4px;"><span>Accuracy</span><span id="acc-pct-lbl">—</span></div>
+              <div class="vf2-accuracy-track"><div class="vf2-accuracy-fill" id="acc-fill" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="vf2-ex-progress-wrap">
+          <div class="vf2-ex-progress-bar" id="ex-progress-bar" style="width:0%"></div>
+        </div>
+
+        <!-- Timer display -->
+        <div class="vf2-timer-display">
+          <div class="vf2-big-timer" id="big-timer">0:00</div>
+          <div class="vf2-timer-state" id="timer-state-label">? Waiting</div>
+          <div class="vf2-timer-meta">
+            <span><i class="fas fa-fire" style="color:#F97316"></i> <span id="xp-earned">0</span> XP</span>
+            <span><i class="fas fa-bolt" style="color:#F59E0B"></i> <span id="cals-earned">0</span> cal</span>
+          </div>
+        </div>
+
+        <!-- Control buttons -->
+        <div class="vf2-controls">
+          <button class="btn btn-primary" id="start-btn" onclick="VF.startExercise()" disabled>
+            <i class="fas fa-play"></i> Start
+          </button>
+          <button class="btn btn-ghost" id="pause-btn" onclick="VF.pauseExercise()" disabled>
+            <i class="fas fa-pause"></i> Pause
+          </button>
+          <button class="btn btn-ghost" id="stop-btn" onclick="VF.stopExercise()" disabled>
+            <i class="fas fa-stop"></i> Stop
+          </button>
+        </div>
+
+        <!-- Coaching cues -->
+        <div class="vf2-coaching-panel" id="coaching-panel">
+          <div class="vf2-coaching-label"><i class="fas fa-robot"></i> AI Coach</div>
+          <div class="vf2-coaching-msg" id="coaching-msg">Select an exercise and enable camera to begin</div>
+        </div>
+      </div>
+
+      <!-- Summary card (hidden until complete) -->
+      <div class="vf2-summary-card glass hidden" id="summary-card">
+        <div class="vf2-summary-header">
+          <div class="vf2-summary-emoji">??</div>
+          <h2>Exercise Complete!</h2>
+          <p id="summary-sub">Great work! Here's your session summary</p>
+        </div>
+        <div class="vf2-summary-grid" id="summary-grid"></div>
+        <div class="vf2-summary-actions">
+          <button class="btn btn-primary" onclick="VF.resetExercise()"><i class="fas fa-redo"></i> Do Another</button>
+          <button class="btn btn-ghost" onclick="VF.stopCamera()"><i class="fas fa-stop"></i> End Session</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /main-content -->
+</div><!-- /app-shell -->
+
+<script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/visionfit.js"></script>
+</body></html>

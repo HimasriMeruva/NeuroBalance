@@ -1,0 +1,289 @@
+/* ============================================================
+   Camera Wellness Challenge — Premium CSS
+   ============================================================ */
+
+/* ── Score + Cam Pills ───────────────────────────────────── */
+.wc-score-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 14px; border-radius: 100px;
+  background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3);
+  color: #F59E0B; font-size: 0.82rem; font-weight: 800;
+}
+.wc-cam-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 13px; border-radius: 100px;
+  background: var(--bg-3); border: 1px solid var(--border);
+  font-size: 0.78rem; font-weight: 700; color: var(--text-muted);
+}
+.wc-cam-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #475569; flex-shrink: 0;
+}
+.wc-cam-dot.on  { background: #10B981; animation: wcDotPulse 2s infinite; }
+.wc-cam-dot.off { background: #475569; }
+@keyframes wcDotPulse { 0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,0.4)} 50%{box-shadow:0 0 0 5px rgba(16,185,129,0)} }
+
+/* ── Hero ────────────────────────────────────────────────── */
+.wc-hero {
+  position: relative; border-radius: 22px; overflow: hidden;
+  background: linear-gradient(135deg,rgba(245,158,11,0.18),rgba(244,63,94,0.12),rgba(139,92,246,0.1));
+  border: 1px solid rgba(245,158,11,0.2); margin-bottom: 20px;
+}
+.wc-hero-mesh {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);
+  background-size: 36px 36px;
+}
+.wc-hero-inner {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 36px 44px; gap: 24px;
+}
+.wc-hero h1 { font-size: clamp(1.5rem,3vw,2.2rem); font-weight: 800; margin: 10px 0 8px; color: var(--text); }
+.wc-hero p  { color: var(--text-muted); font-size: 0.9rem; max-width: 560px; line-height: 1.7; margin-bottom: 16px; }
+.wc-hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3);
+  color: #F59E0B; padding: 5px 14px; border-radius: 100px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.wc-hero-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.wc-hero-chips span {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-muted); padding: 3px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 600;
+}
+.wc-hero-score-ring { position: relative; width: 140px; height: 140px; flex-shrink: 0; }
+.wc-ring-center {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.wc-ring-center span { font-size: 2rem; font-weight: 900; color: var(--text); letter-spacing: -0.04em; }
+.wc-ring-center small { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
+
+/* ── Overall Progress ────────────────────────────────────── */
+.wc-overall-progress { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 24px; }
+.wc-progress-track { height: 8px; background: var(--bg-3); border-radius: 100px; overflow: hidden; }
+.wc-progress-fill  { height: 100%; background: linear-gradient(90deg,#F59E0B,#F43F5E); border-radius: 100px; transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
+
+/* ── Challenge Grid ──────────────────────────────────────── */
+.wc-challenge-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-bottom: 28px;
+}
+
+/* ── Challenge Card ──────────────────────────────────────── */
+.wc-card {
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: 18px; overflow: hidden; cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  position: relative;
+}
+.wc-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,0.35); }
+.wc-card.locked { opacity: 0.6; cursor: not-allowed; }
+.wc-card.complete { border-color: rgba(16,185,129,0.5); }
+.wc-card.complete .wc-card-header::after { content:'✅'; position:absolute; top:12px; right:12px; font-size:1.3rem; }
+.wc-card.active-now { border-color: rgba(245,158,11,0.6); box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
+
+.wc-card-header {
+  height: 140px; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.wc-card-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(6,182,212,0.1));
+}
+.wc-card-emoji { font-size: 4rem; position: relative; z-index: 1; animation: cardFloat 4s ease-in-out infinite; }
+@keyframes cardFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+.wc-card-badge {
+  position: absolute; bottom: 10px; left: 12px;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 100px;
+  padding: 3px 10px; font-size: 0.68rem; font-weight: 700; color: #fff;
+}
+.wc-card-stars {
+  position: absolute; top: 10px; left: 12px; color: #F59E0B; font-size: 0.72rem; letter-spacing: 1px;
+}
+.wc-card-xp-badge {
+  position: absolute; top: 10px; right: 12px;
+  background: rgba(99,102,241,0.85); color: #fff;
+  font-size: 0.65rem; font-weight: 800; padding: 3px 8px; border-radius: 100px;
+}
+
+.wc-card-body { padding: 18px 18px 16px; }
+.wc-card-title { font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 5px; }
+.wc-card-desc  { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
+.wc-card-footer { display: flex; align-items: center; justify-content: space-between; }
+.wc-card-score { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+.wc-card-score.earned { color: #10B981; }
+.wc-card-start-btn {
+  padding: 7px 18px; border-radius: 100px; font-size: 0.8rem; font-weight: 700;
+  background: linear-gradient(135deg,var(--primary),var(--secondary)); color: #fff;
+  border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+.wc-card-start-btn:hover { transform: scale(1.04); box-shadow: 0 4px 16px rgba(99,102,241,0.4); }
+.wc-card-start-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.wc-card.complete .wc-card-start-btn { background: linear-gradient(135deg,#10B981,#059669); }
+
+/* ── Active Challenge Panel ──────────────────────────────── */
+.wc-active-panel {
+  background: var(--bg-2); border: 1px solid var(--border); border-radius: 20px;
+  margin-bottom: 28px; overflow: hidden; animation: panelIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes panelIn { from{transform:scale(0.95) translateY(10px);opacity:0} to{transform:scale(1) translateY(0);opacity:1} }
+
+.wc-ap-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px; border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+}
+.wc-ap-left { display: flex; align-items: center; gap: 14px; }
+.wc-ap-emoji { font-size: 2.4rem; }
+.wc-ap-title { font-size: 1.1rem; font-weight: 800; color: var(--text); }
+.wc-ap-sub   { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+/* Camera panel layout */
+.wc-cam-panel {
+  display: grid; grid-template-columns: 1fr 320px; gap: 0;
+}
+
+/* Camera container */
+.wc-cam-container {
+  position: relative; width: 100%; aspect-ratio: 4/3; background: #060c1a;
+  min-height: 320px; overflow: hidden;
+}
+#wc-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transform: scaleX(-1); display: block;
+}
+#wc-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; transform: scaleX(-1);
+}
+
+/* No camera placeholder */
+.wc-no-cam {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: rgba(6,12,26,0.97); color: var(--text-muted); text-align: center; padding: 24px;
+}
+.wc-no-cam i { font-size: 2.5rem; opacity: 0.4; }
+.wc-no-cam p { font-size: 0.9rem; margin: 0 0 4px; }
+
+/* Detection ring overlay (center of camera) */
+.wc-detection-overlay {
+  position: absolute; inset: 0; z-index: 15; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.wc-detect-ring { position: relative; }
+.wc-detect-ring span {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; font-weight: 900; color: #10B981;
+}
+
+/* AI Feedback strip */
+.wc-feedback-strip {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 10px 16px; z-index: 20;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.88rem; font-weight: 700; color: #fff;
+}
+.wc-feedback-strip i { color: #818CF8; flex-shrink: 0; }
+#feedback-strip-text { transition: color 0.3s; }
+#feedback-strip-text.good  { color: #10B981; }
+#feedback-strip-text.warn  { color: #F59E0B; animation: stripBlink 1.2s infinite; }
+#feedback-strip-text.great { color: #06B6D4; }
+#feedback-strip-text.celebrate { color: #F59E0B; }
+@keyframes stripBlink { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+/* Completion flash */
+.wc-complete-flash {
+  position: absolute; inset: 0; z-index: 30; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+}
+.wc-flash-icon { font-size: 5rem; animation: flashBounce 0.6s cubic-bezier(0.34,1.56,0.64,1); }
+@keyframes flashBounce { from{transform:scale(0)} to{transform:scale(1)} }
+.wc-flash-text { font-size: 1.6rem; font-weight: 900; color: #10B981; text-align: center; }
+
+/* Right side controls */
+.wc-challenge-controls {
+  padding: 20px; border-left: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 14px;
+  background: var(--bg-2);
+}
+
+/* Steps card */
+.wc-steps-card { background: var(--bg-3); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.wc-steps-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-light); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.wc-steps-list  { display: flex; flex-direction: column; gap: 6px; }
+.wc-step-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 0.82rem; color: var(--text-muted); padding: 6px 8px; border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+.wc-step-item.active { background: rgba(99,102,241,0.12); color: var(--text); }
+.wc-step-item.done   { color: #10B981; text-decoration: line-through; opacity: 0.7; }
+.wc-step-num {
+  width: 20px; height: 20px; border-radius: 50%; background: var(--bg-4);
+  font-size: 0.65rem; font-weight: 800; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.wc-step-item.active .wc-step-num { background: var(--primary); color: #fff; }
+.wc-step-item.done .wc-step-num   { background: #10B981; color: #fff; content:'✓'; }
+
+/* Timer section */
+.wc-timer-section { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.wc-timer-ring-wrap { position: relative; width: 100px; height: 100px; }
+.wc-timer-center {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.wc-timer-center span { font-size: 1.8rem; font-weight: 900; color: var(--text); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.wc-timer-center small { font-size: 0.65rem; color: var(--text-muted); font-weight: 600; }
+.wc-timer-state-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+.wc-timer-state-label.active   { color: #10B981; }
+.wc-timer-state-label.paused   { color: #F59E0B; }
+.wc-timer-state-label.complete { color: #10B981; }
+
+/* Challenge progress */
+.wc-ch-progress { }
+.wc-ch-progress-fill { height: 100%; background: linear-gradient(90deg,#6366F1,#06B6D4); border-radius: 100px; transition: width 0.4s ease; }
+
+/* Metrics row */
+.wc-metrics-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wc-metric {
+  background: var(--bg-3); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px; text-align: center;
+}
+.wc-metric-val { font-size: 1.3rem; font-weight: 900; color: var(--text); display: block; line-height: 1; }
+.wc-metric-lbl { font-size: 0.65rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; display: block; }
+
+/* ── All Done Banner ─────────────────────────────────────── */
+.wc-all-done-banner {
+  background: linear-gradient(135deg,rgba(16,185,129,0.12),rgba(6,182,212,0.08));
+  border: 1px solid rgba(16,185,129,0.35); border-radius: 22px;
+  padding: 52px 40px; text-align: center; margin-bottom: 28px;
+  animation: panelIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+.wc-all-done-emoji { font-size: 4rem; animation: allDoneFloat 2s ease-in-out infinite; }
+@keyframes allDoneFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.wc-all-done-banner h2 { font-size: 2rem; font-weight: 900; margin: 16px 0 8px; }
+.wc-all-done-banner p  { color: var(--text-muted); font-size: 1rem; margin-bottom: 28px; }
+.wc-all-done-actions   { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .wc-challenge-grid { grid-template-columns: 1fr 1fr; }
+  .wc-cam-panel      { grid-template-columns: 1fr; }
+  .wc-challenge-controls { border-left: none; border-top: 1px solid var(--border); }
+  .wc-metrics-row    { grid-template-columns: repeat(4,1fr); }
+  .wc-hero-score-ring { display: none; }
+}
+@media (max-width: 600px) {
+  .wc-challenge-grid { grid-template-columns: 1fr; }
+  .wc-hero-inner     { flex-direction: column; padding: 24px 20px; }
+  .wc-metrics-row    { grid-template-columns: 1fr 1fr; }
+}

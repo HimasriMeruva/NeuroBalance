@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>MindGarden – NeuroBalance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+<link rel="stylesheet" href="../css/animations.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="../css/features.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    .garden-bg { border-radius:var(--radius-xl); padding:32px; margin-bottom:20px; transition:background 0.8s; }
+    .garden-bg.day   { background:linear-gradient(180deg,rgba(253,186,116,0.12) 0%,rgba(52,211,153,0.08) 100%); border:1px solid rgba(253,186,116,0.2); }
+    .garden-bg.night { background:linear-gradient(180deg,rgba(99,102,241,0.12) 0%,rgba(30,35,60,0.6) 100%); border:1px solid rgba(99,102,241,0.2); }
+    .weather-effect { position:absolute;top:0;left:0;right:0;pointer-events:none;overflow:hidden;border-radius:var(--radius-xl); height:60px; }
+    .rain-drop { position:absolute;top:-10px;width:2px;height:14px;background:rgba(96,165,250,0.5);animation:rainFall 1.2s linear infinite; border-radius:2px; }
+    @keyframes rainFall { to { transform:translateY(70px); opacity:0; } }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a>
+      <button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar">U</div>
+      <div class="user-info"><strong class="sidebar-username">User</strong><small class="sidebar-email">user@example.com</small><div class="user-level"><i class="fas fa-star"></i> <span class="sidebar-level">Level 1</span></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section"><div class="nav-section-label">Main</div>
+        <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="assessment.html" class="nav-item"><i class="fas fa-clipboard-check"></i> Assessment</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Recovery</div>
+        <a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a>
+        <a href="focus.html" class="nav-item"><i class="fas fa-bullseye"></i> Focus Mode</a>
+        <a href="journal.html" class="nav-item"><i class="fas fa-book-open"></i> Journal</a>
+        <a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Brain Training</div>
+        <a href="neurogames.html" class="nav-item"><i class="fas fa-gamepad"></i> NeuroGames</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Life Modules</div>
+        <a href="skillsprint.html" class="nav-item"><i class="fas fa-bolt"></i> SkillSprint</a>
+        <a href="moodcanvas.html" class="nav-item"><i class="fas fa-palette"></i> MoodCanvas</a>
+        <a href="mindgarden.html" class="nav-item active"><i class="fas fa-seedling"></i> MindGarden</a>
+        <a href="dreambuilder.html" class="nav-item"><i class="fas fa-star"></i> DreamBuilder</a>
+        <a href="neurofitness.html" class="nav-item"><i class="fas fa-dumbbell"></i> NeuroFitness</a>
+        <a href="bookverse.html" class="nav-item"><i class="fas fa-book"></i> BookVerse</a>
+        <a href="mindlab.html" class="nav-item"><i class="fas fa-flask"></i> MindLab</a>
+        <a href="neuropet.html" class="nav-item"><i class="fas fa-paw"></i> NeuroPet</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">AI Vision</div>
+        <a href="visionfit.html" class="nav-item"><i class="fas fa-eye"></i> Vision AI Fitness <span style="font-size:0.55rem;background:linear-gradient(135deg,#6366F1,#10B981);color:#fff;padding:2px 5px;border-radius:4px;margin-left:4px;">NEW</span></a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Account</div>
+        <a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+        <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);width:100%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+      <div><div class="topbar-title">🌱 MindGarden</div><div class="topbar-subtitle">Grow your mind, grow your garden</div></div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-sm" onclick="MindGarden.toggleDayNight()"><i class="fas fa-moon" id="daynight-icon"></i> <span id="daynight-label">Night</span></button>
+        <button class="btn btn-ghost btn-sm" onclick="MindGarden.changeWeather()"><span id="weather-icon">☀️</span> <span id="weather-label">Sunny</span></button>
+      </div>
+    </div>
+
+    <div style="padding:24px;max-width:1100px;">
+      <div class="feature-hero" style="background:linear-gradient(135deg,rgba(16,185,129,0.18),rgba(6,182,212,0.1));">
+        <div class="feature-hero-badge"><i class="fas fa-seedling"></i> MIND GARDEN</div>
+        <h1>Your Digital Sanctuary</h1>
+        <p>Each plant represents a habit. Water them with focus sessions, screen-free time, and consistent care.</p>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+          <span class="feat-xp-pill"><i class="fas fa-heart"></i> Garden Health: <strong id="health-score">0</strong>/100</span>
+          <span class="feat-streak"><i class="fas fa-fire"></i> <span id="care-streak">0</span> day care streak</span>
+        </div>
+        <div class="feature-hero-icon"><i class="fas fa-leaf"></i></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="feat-stat-row">
+        <div class="feat-stat"><div class="feat-stat-value" id="total-focus-mins">0</div><div class="feat-stat-label">Focus Minutes</div></div>
+        <div class="feat-stat"><div class="feat-stat-value" id="days-cared">0</div><div class="feat-stat-label">Days Cared</div></div>
+        <div class="feat-stat"><div class="feat-stat-value" id="mature-plants">0</div><div class="feat-stat-label">Mature Plants</div></div>
+        <div class="feat-stat"><div class="feat-stat-value" id="wilted-plants">0</div><div class="feat-stat-label">Wilted Plants</div></div>
+      </div>
+
+      <!-- Garden -->
+      <div class="garden-bg day" id="garden-container" style="position:relative;">
+        <div class="weather-effect" id="weather-effect"></div>
+        <div style="text-align:center;margin-bottom:20px;">
+          <span style="font-size:0.85rem;color:var(--text-muted);" id="garden-status-msg">Click a plant to tend it</span>
+        </div>
+        <div class="garden-grid" id="garden-grid"></div>
+        <div style="margin-top:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="MindGarden.waterAll()"><i class="fas fa-tint"></i> Water All</button>
+          <button class="btn btn-ghost" onclick="MindGarden.simulateFocus()"><i class="fas fa-bullseye"></i> Log Focus Session</button>
+        </div>
+      </div>
+
+      <!-- Plant diary modal trigger + achievements -->
+      <div class="feat-grid-2">
+        <div class="feat-card">
+          <div class="feat-card-header"><span class="feat-card-title">🏆 Garden Achievements</span></div>
+          <div id="achievements-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-header"><span class="feat-card-title">📖 Plant Diary</span><span class="tag green" id="selected-plant-name">Select a plant</span></div>
+          <div id="plant-diary-content" class="scroll-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Plant detail modal -->
+<div class="feat-modal-backdrop" id="plant-modal">
+  <div class="feat-modal">
+    <div class="feat-modal-header">
+      <span class="feat-modal-title" id="modal-plant-title">Plant Details</span>
+      <button class="feat-modal-close" onclick="document.getElementById('plant-modal').classList.remove('open')"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="modal-plant-body"></div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/mindgarden.js"></script>
+</body>
+</html>

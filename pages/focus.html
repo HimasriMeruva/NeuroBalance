@@ -1,0 +1,188 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Mode – NeuroBalance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css"/><link rel="stylesheet" href="../css/animations.css"/><link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen"><div class="loader-content"><div class="loader-logo"><div class="loader-icon"><i class="fas fa-brain"></i></div><span>NeuroBalance</span></div><div class="loader-bar"><div class="loader-fill"></div></div></div></div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header"><a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a><button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button></div>
+      <div class="sidebar-user"><div class="user-avatar" id="sb-avatar">U</div><div class="user-info"><strong class="sidebar-username">User</strong><small class="sidebar-email">user@example.com</small><div class="user-level"><i class="fas fa-star"></i> <span class="sidebar-level">Level 1</span></div></div></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section"><div class="nav-section-label">Main</div><a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a><a href="assessment.html" class="nav-item"><i class="fas fa-clipboard-check"></i> Assessment</a><a href="analytics.html" class="nav-item"><i class="fas fa-chart-bar"></i> Analytics</a></div>
+        <div class="nav-section"><div class="nav-section-label">Recovery</div><a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a><a href="focus.html" class="nav-item active"><i class="fas fa-bullseye"></i> Focus Mode</a><a href="journal.html" class="nav-item"><i class="fas fa-book-open"></i> Journal</a><a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a></div>
+        <div class="nav-section"><div class="nav-section">
+          <div class="nav-section-label">Brain Training</div>
+          <a href="neurogames.html" class="nav-item"><i class="fas fa-gamepad"></i> NeuroGames <span class="nav-badge" style="background:linear-gradient(135deg,#6366F1,#06B6D4);font-size:0.55rem;padding:2px 5px;">NEW</span></a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Wellness</div><a href="reports.html" class="nav-item"><i class="fas fa-file-alt"></i> Reports</a><a href="emergency.html" class="nav-item"><i class="fas fa-heartbeat"></i> Emergency Center</a></div>
+        <div class="nav-section"><div class="nav-section-label">AI Vision</div>
+        <a href="visionfit.html" class="nav-item"><i class="fas fa-eye"></i> Vision AI Fitness <span style="font-size:0.55rem;background:linear-gradient(135deg,#6366F1,#10B981);color:#fff;padding:2px 5px;border-radius:4px;margin-left:4px;">NEW</span></a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Account</div><a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a><a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a></div>
+      </nav>
+      <div class="sidebar-footer"><button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+    </aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+        <div><div class="topbar-title">Focus Mode</div><div class="topbar-subtitle">Deep work, Pomodoro, and meditation</div></div>
+        <div class="topbar-spacer"></div>
+        <div class="topbar-actions">
+          <button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon" id="theme-icon"></i></button>
+          <a href="profile.html" class="user-avatar" id="topbar-avatar" style="width:36px;height:36px;font-size:0.8rem;text-decoration:none;">U</a>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <!-- Mode Selector -->
+        <div style="display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="mode-study" onclick="setMode('study')"><i class="fas fa-graduation-cap"></i> Study Mode</button>
+          <button class="btn btn-ghost" id="mode-work" onclick="setMode('work')"><i class="fas fa-briefcase"></i> Work Mode</button>
+          <button class="btn btn-ghost" id="mode-meditation" onclick="setMode('meditation')"><i class="fas fa-spa"></i> Meditation Mode</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Timer -->
+          <div class="col-6">
+            <div class="chart-card" style="text-align:center;padding:40px;">
+              <div style="margin-bottom:20px;">
+                <div id="timer-label" style="font-size:0.85rem;font-weight:700;color:var(--primary-light);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;">FOCUS SESSION</div>
+                <div id="timer-display" style="font-size:5rem;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:-2px;">25:00</div>
+                <div id="timer-phase" style="font-size:0.9rem;color:var(--text-muted);">Ready to focus</div>
+              </div>
+              <!-- Ring Progress -->
+              <div style="position:relative;width:180px;height:180px;margin:0 auto 24px;">
+                <svg width="180" height="180" viewBox="0 0 180 180" style="transform:rotate(-90deg)">
+                  <circle cx="90" cy="90" r="80" fill="none" stroke="var(--bg-3)" stroke-width="8"/>
+                  <circle id="timer-ring" cx="90" cy="90" r="80" fill="none" stroke="#6366F1" stroke-width="8"
+                    stroke-dasharray="502.65" stroke-dashoffset="0" stroke-linecap="round"
+                    style="transition:stroke-dasharray 1s linear,stroke 0.5s;"/>
+                </svg>
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <div id="ring-timer" style="font-size:2rem;font-weight:800;color:var(--text);">25:00</div>
+                  <div id="ring-phase" style="font-size:0.75rem;color:var(--text-muted);">Focus</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-lg" id="timer-start" onclick="startTimer()"><i class="fas fa-play"></i> Start</button>
+                <button class="btn btn-ghost btn-lg" id="timer-pause" onclick="pauseTimer()" style="display:none"><i class="fas fa-pause"></i> Pause</button>
+                <button class="btn btn-ghost btn-lg" onclick="resetTimer()"><i class="fas fa-redo"></i> Reset</button>
+              </div>
+              <div style="margin-top:16px;display:flex;gap:8px;justify-content:center;">
+                <span class="section-badge" id="session-count-badge">Sessions today: 0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings & Controls -->
+          <div class="col-6">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-sliders-h" style="color:var(--primary)"></i> Timer Settings</h3></div>
+              <div class="form-group">
+                <label class="form-label">Focus Duration (minutes)</label>
+                <input type="range" id="focus-duration" min="5" max="90" value="25" step="5" oninput="updateDuration(this.value,'focus')" style="width:100%;accent-color:var(--primary);" />
+                <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted);">
+                  <span>5 min</span><span id="focus-val" style="font-weight:700;color:var(--primary)">25 min</span><span>90 min</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Short Break Duration</label>
+                <input type="range" id="break-duration" min="1" max="30" value="5" step="1" oninput="updateDuration(this.value,'break')" style="width:100%;accent-color:var(--secondary);" />
+                <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted);">
+                  <span>1 min</span><span id="break-val" style="font-weight:700;color:var(--secondary)">5 min</span><span>30 min</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Long Break Duration</label>
+                <input type="range" id="long-break-duration" min="5" max="60" value="15" step="5" oninput="updateDuration(this.value,'long')" style="width:100%;accent-color:var(--accent);" />
+                <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted);">
+                  <span>5 min</span><span id="long-val" style="font-weight:700;color:var(--accent)">15 min</span><span>60 min</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ambient Sounds -->
+          <div class="col-6">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-music" style="color:var(--secondary)"></i> Ambient Sounds</h3></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" id="sound-grid">
+                <button class="sound-btn" data-sound="rain" onclick="toggleSound(this)"><span>🌧️</span><span>Rain</span></button>
+                <button class="sound-btn" data-sound="forest" onclick="toggleSound(this)"><span>🌲</span><span>Forest</span></button>
+                <button class="sound-btn" data-sound="waves" onclick="toggleSound(this)"><span>🌊</span><span>Ocean Waves</span></button>
+                <button class="sound-btn" data-sound="fire" onclick="toggleSound(this)"><span>🔥</span><span>Fireplace</span></button>
+                <button class="sound-btn" data-sound="white" onclick="toggleSound(this)"><span>⬜</span><span>White Noise</span></button>
+                <button class="sound-btn" data-sound="lofi" onclick="toggleSound(this)"><span>🎵</span><span>Lo-fi Beats</span></button>
+              </div>
+              <div class="form-group" style="margin-top:16px;">
+                <label class="form-label">Volume</label>
+                <input type="range" id="sound-volume" min="0" max="100" value="50" oninput="updateVolume(this.value)" style="width:100%;accent-color:var(--secondary);" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Distraction Blocker -->
+          <div class="col-6">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-shield-alt" style="color:var(--danger)"></i> Distraction Blocker</h3></div>
+              <p style="font-size:0.875rem;margin-bottom:16px;">Simulate blocking distracting websites during focus sessions.</p>
+              <div id="block-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
+              <div style="display:flex;gap:8px;">
+                <input type="text" id="block-input" class="form-input" placeholder="Add site (e.g. twitter.com)" />
+                <button class="btn btn-danger btn-sm" onclick="addBlockedSite()"><i class="fas fa-plus"></i></button>
+              </div>
+              <div style="margin-top:16px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span style="font-size:0.875rem;color:var(--text-muted);">Blocker Active</span>
+                  <label class="toggle-switch"><input type="checkbox" id="blocker-toggle" /><span class="toggle-slider"></span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Today's Stats -->
+          <div class="col-12">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-chart-bar" style="color:var(--primary)"></i> Focus Stats Today</h3></div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;" id="focus-stats-grid">
+                <div class="stat-card-dash c-primary"><div class="sc-value" id="fs-sessions">0</div><div class="sc-label">Sessions</div></div>
+                <div class="stat-card-dash c-secondary"><div class="sc-value" id="fs-time">0 min</div><div class="sc-label">Focus Time</div></div>
+                <div class="stat-card-dash c-accent"><div class="sc-value" id="fs-streak">0</div><div class="sc-label">Best Streak</div></div>
+                <div class="stat-card-dash c-warning"><div class="sc-value" id="fs-xp">0</div><div class="sc-label">XP Earned</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+  <script src="../js/focus.js"></script>
+  <style>
+    .sound-btn { display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer;font-size:0.8rem;color:var(--text-muted);font-weight:600;transition:var(--transition);font-family:inherit; }
+    .sound-btn span:first-child { font-size:1.4rem; }
+    .sound-btn:hover, .sound-btn.active { border-color:var(--secondary);background:rgba(6,182,212,0.1);color:var(--text); }
+    .toggle-switch { position:relative;width:44px;height:24px;cursor:pointer; }
+    .toggle-switch input { opacity:0;width:0;height:0; }
+    .toggle-slider { position:absolute;inset:0;background:var(--bg-3);border-radius:12px;transition:var(--transition); }
+    .toggle-slider::before { content:'';position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:var(--transition); }
+    .toggle-switch input:checked + .toggle-slider { background:var(--primary); }
+    .toggle-switch input:checked + .toggle-slider::before { transform:translateX(20px); }
+  </style>
+</body>
+</html>

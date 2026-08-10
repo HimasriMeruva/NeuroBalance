@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Assessment – NeuroBalance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css"/><link rel="stylesheet" href="../css/animations.css"/><link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/assessment.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen"><div class="loader-content"><div class="loader-logo"><div class="loader-icon"><i class="fas fa-brain"></i></div><span>NeuroBalance</span></div><div class="loader-bar"><div class="loader-fill"></div></div></div></div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header"><a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a><button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button></div>
+      <div class="sidebar-user"><div class="user-avatar" id="sb-avatar">U</div><div class="user-info"><strong class="sidebar-username">User</strong><small class="sidebar-email">user@example.com</small><div class="user-level"><i class="fas fa-star"></i> <span class="sidebar-level">Level 1</span></div></div></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section"><div class="nav-section-label">Main</div><a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a><a href="assessment.html" class="nav-item active"><i class="fas fa-clipboard-check"></i> Assessment</a><a href="analytics.html" class="nav-item"><i class="fas fa-chart-bar"></i> Analytics</a></div>
+        <div class="nav-section"><div class="nav-section-label">Recovery</div><a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a><a href="focus.html" class="nav-item"><i class="fas fa-bullseye"></i> Focus Mode</a><a href="journal.html" class="nav-item"><i class="fas fa-book-open"></i> Journal</a><a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a></div>
+        <div class="nav-section"><div class="nav-section">
+          <div class="nav-section-label">Brain Training</div>
+          <a href="neurogames.html" class="nav-item"><i class="fas fa-gamepad"></i> NeuroGames <span class="nav-badge" style="background:linear-gradient(135deg,#6366F1,#06B6D4);font-size:0.55rem;padding:2px 5px;">NEW</span></a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Wellness</div><a href="reports.html" class="nav-item"><i class="fas fa-file-alt"></i> Reports</a><a href="emergency.html" class="nav-item"><i class="fas fa-heartbeat"></i> Emergency Center</a></div>
+        <div class="nav-section"><div class="nav-section-label">AI Vision</div>
+        <a href="visionfit.html" class="nav-item"><i class="fas fa-eye"></i> Vision AI Fitness <span style="font-size:0.55rem;background:linear-gradient(135deg,#6366F1,#10B981);color:#fff;padding:2px 5px;border-radius:4px;margin-left:4px;">NEW</span></a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Account</div><a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a><a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a></div>
+      </nav>
+      <div class="sidebar-footer"><button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+    </aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+        <div><div class="topbar-title">AI Assessment</div><div class="topbar-subtitle">Understand your digital habits</div></div>
+        <div class="topbar-spacer"></div>
+        <div class="topbar-actions">
+          <button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon" id="theme-icon"></i></button>
+          <a href="profile.html" class="user-avatar" id="topbar-avatar" style="width:36px;height:36px;font-size:0.8rem;text-decoration:none;">U</a>
+        </div>
+      </header>
+
+      <div class="page-content" id="assessment-content">
+        <!-- Start Screen -->
+        <div id="screen-start" class="assessment-screen">
+          <div class="assessment-intro glass">
+            <div class="assessment-hero-icon"><i class="fas fa-brain"></i></div>
+            <h1>Digital Addiction <span class="gradient-text">AI Assessment</span></h1>
+            <p>Answer 40 scientifically-inspired questions across 8 behavioral dimensions. Takes about 8–10 minutes. Your results are private and stored locally.</p>
+            <div class="assessment-dimensions">
+              <div class="dim-badge"><i class="fab fa-instagram"></i> Social Media</div>
+              <div class="dim-badge"><i class="fas fa-gamepad"></i> Gaming</div>
+              <div class="dim-badge"><i class="fas fa-scroll"></i> Doom Scrolling</div>
+              <div class="dim-badge"><i class="fas fa-moon"></i> Sleep</div>
+              <div class="dim-badge"><i class="fas fa-briefcase"></i> Productivity</div>
+              <div class="dim-badge"><i class="fas fa-heart"></i> Emotional</div>
+              <div class="dim-badge"><i class="fas fa-exclamation-triangle"></i> Anxiety</div>
+              <div class="dim-badge"><i class="fas fa-brain"></i> Attention</div>
+            </div>
+            <button class="btn btn-primary btn-lg" onclick="startAssessment()"><i class="fas fa-play"></i> Begin Assessment</button>
+            <p style="font-size:0.8rem;color:var(--text-faint);margin-top:12px;"><i class="fas fa-lock"></i> Your answers are private and stored only on your device.</p>
+          </div>
+        </div>
+
+        <!-- Question Screen -->
+        <div id="screen-questions" class="assessment-screen hidden">
+          <div class="assessment-progress-bar">
+            <div class="apb-header">
+              <span id="question-category" class="section-badge"></span>
+              <span id="question-counter" style="font-size:0.85rem;color:var(--text-muted);"></span>
+            </div>
+            <div class="apb-bar"><div class="apb-fill" id="apb-fill"></div></div>
+          </div>
+          <div class="question-card glass" id="question-card">
+            <div class="question-number" id="q-number">Question 1</div>
+            <h2 class="question-text" id="q-text"></h2>
+            <div class="answer-options" id="answer-options"></div>
+            <div class="question-nav">
+              <button class="btn btn-ghost" id="prev-btn" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> Previous</button>
+              <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="screen-results" class="assessment-screen hidden">
+          <div id="results-content"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+  <script src="../js/assessment.js"></script>
+</body>
+</html>

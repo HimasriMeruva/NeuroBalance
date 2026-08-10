@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>NeuroFitness – NeuroBalance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+<link rel="stylesheet" href="../css/animations.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="../css/features.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a>
+      <button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar">U</div>
+      <div class="user-info"><strong class="sidebar-username">User</strong><small class="sidebar-email">user@example.com</small><div class="user-level"><i class="fas fa-star"></i><span class="sidebar-level">Level 1</span></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section"><div class="nav-section-label">Main</div>
+        <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="assessment.html" class="nav-item"><i class="fas fa-clipboard-check"></i> Assessment</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Recovery</div>
+        <a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a>
+        <a href="focus.html" class="nav-item"><i class="fas fa-bullseye"></i> Focus Mode</a>
+        <a href="journal.html" class="nav-item"><i class="fas fa-book-open"></i> Journal</a>
+        <a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Brain Training</div>
+        <a href="neurogames.html" class="nav-item"><i class="fas fa-gamepad"></i> NeuroGames</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Life Modules</div>
+        <a href="skillsprint.html" class="nav-item"><i class="fas fa-bolt"></i> SkillSprint</a>
+        <a href="moodcanvas.html" class="nav-item"><i class="fas fa-palette"></i> MoodCanvas</a>
+        <a href="mindgarden.html" class="nav-item"><i class="fas fa-seedling"></i> MindGarden</a>
+        <a href="dreambuilder.html" class="nav-item"><i class="fas fa-star"></i> DreamBuilder</a>
+        <a href="neurofitness.html" class="nav-item active"><i class="fas fa-dumbbell"></i> NeuroFitness</a>
+        <a href="bookverse.html" class="nav-item"><i class="fas fa-book"></i> BookVerse</a>
+        <a href="mindlab.html" class="nav-item"><i class="fas fa-flask"></i> MindLab</a>
+        <a href="neuropet.html" class="nav-item"><i class="fas fa-paw"></i> NeuroPet</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">AI Vision</div>
+        <a href="visionfit.html" class="nav-item"><i class="fas fa-eye"></i> Vision AI Fitness <span style="font-size:0.55rem;background:linear-gradient(135deg,#6366F1,#10B981);color:#fff;padding:2px 5px;border-radius:4px;margin-left:4px;">NEW</span></a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Account</div>
+        <a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+        <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);width:100%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+      <div><div class="topbar-title">🏋️ NeuroFitness</div><div class="topbar-subtitle">Desk wellness for your body and mind</div></div>
+      <div class="topbar-spacer"></div>
+      <button class="btn btn-primary btn-sm" onclick="NeuroFitness.startEmergencyBreak()"><i class="fas fa-bolt"></i> 2-Min Break</button>
+    </div>
+
+    <div style="padding:24px;max-width:1100px;">
+      <div class="feature-hero" style="background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(16,185,129,0.1));">
+        <div class="feature-hero-badge"><i class="fas fa-dumbbell"></i> NEURO FITNESS</div>
+        <h1>Your Body Deserves Attention Too</h1>
+        <p>Eye exercises, stretching, breathing and desk workouts to keep you sharp and pain-free</p>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <span class="feat-xp-pill"><i class="fas fa-fire"></i> Daily Score: <strong id="daily-score">0</strong>/100</span>
+          <span class="feat-streak"><i class="fas fa-fire"></i><span id="fit-streak">0</span>-day streak</span>
+        </div>
+        <div class="feature-hero-icon"><i class="fas fa-running"></i></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="feat-stat-row">
+        <div class="feat-stat"><div class="feat-stat-value" id="total-exercises">0</div><div class="feat-stat-label">Exercises Done</div></div>
+        <div class="feat-stat"><div class="feat-stat-value" id="total-mins">0</div><div class="feat-stat-label">Active Minutes</div></div>
+        <div class="feat-stat"><div class="feat-stat-value" id="done-today">0</div><div class="feat-stat-label">Today's Count</div></div>
+        <div class="feat-stat"><div class="feat-stat-value" id="badges-count">0</div><div class="feat-stat-label">Badges</div></div>
+      </div>
+
+      <!-- Body Map -->
+      <div class="feat-grid-2" style="margin-bottom:24px;">
+        <div class="feat-card">
+          <div class="feat-card-header"><span class="feat-card-title">🫀 Body Map — Target an Area</span></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="NeuroFitness.filterArea('eyes')">👁 Eyes</button>
+            <button class="btn btn-ghost btn-sm" onclick="NeuroFitness.filterArea('neck')">🦴 Neck</button>
+            <button class="btn btn-ghost btn-sm" onclick="NeuroFitness.filterArea('back')">🦴 Back</button>
+            <button class="btn btn-ghost btn-sm" onclick="NeuroFitness.filterArea('wrists')">🤝 Wrists</button>
+            <button class="btn btn-ghost btn-sm" onclick="NeuroFitness.filterArea('breathing')">🫁 Breathing</button>
+            <button class="btn btn-ghost btn-sm" onclick="NeuroFitness.filterArea('all')">🔄 All</button>
+          </div>
+          <div style="margin-top:14px;padding:12px;background:var(--bg-3);border-radius:10px;font-size:0.82rem;color:var(--text-muted);" id="area-tip">
+            Select a body area to get targeted exercises and tips
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-header"><span class="feat-card-title">📊 7-Day Activity</span></div>
+          <canvas id="activity-chart" height="130"></canvas>
+        </div>
+      </div>
+
+      <!-- Category tabs -->
+      <div class="feat-tab-bar" id="exercise-tabs">
+        <button class="feat-tab active" data-cat="all" onclick="NeuroFitness.filterCat('all',this)"><i class="fas fa-th"></i> All</button>
+        <button class="feat-tab" data-cat="eyes" onclick="NeuroFitness.filterCat('eyes',this)">👁 Eyes</button>
+        <button class="feat-tab" data-cat="stretch" onclick="NeuroFitness.filterCat('stretch',this)">🧘 Stretch</button>
+        <button class="feat-tab" data-cat="breathing" onclick="NeuroFitness.filterCat('breathing',this)">🫁 Breathing</button>
+        <button class="feat-tab" data-cat="desk" onclick="NeuroFitness.filterCat('desk',this)">💪 Desk Workout</button>
+        <button class="feat-tab" data-cat="posture" onclick="NeuroFitness.filterCat('posture',this)">🏛 Posture</button>
+      </div>
+
+      <!-- Exercise grid -->
+      <div class="feat-grid-3" id="exercise-grid" style="margin-bottom:24px;"></div>
+
+      <!-- Active exercise display -->
+      <div id="active-exercise" style="display:none;">
+        <div class="feat-card" style="text-align:center;padding:36px;">
+          <div style="font-size:4rem;margin-bottom:16px;" id="exercise-emoji">🧘</div>
+          <div style="font-size:1.3rem;font-weight:800;color:var(--text);margin-bottom:8px;" id="active-ex-name">Exercise</div>
+          <div style="font-size:1rem;color:var(--text-muted);margin-bottom:24px;" id="active-ex-cue">Get ready...</div>
+          <!-- Timer ring -->
+          <div class="feat-timer-ring" style="margin:0 auto 24px;">
+            <svg width="120" height="120">
+              <defs><linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#06B6D4"/><stop offset="100%" style="stop-color:#10B981"/></linearGradient></defs>
+              <circle class="feat-timer-ring-bg" cx="60" cy="60" r="50" stroke-width="8"/>
+              <circle class="feat-timer-ring-fill" id="timer-ring-fill" cx="60" cy="60" r="50" stroke-width="8" stroke-dasharray="314" stroke-dashoffset="0"/>
+            </svg>
+            <div class="feat-timer-value" id="ex-timer-val">30</div>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:center;">
+            <button class="btn btn-success" onclick="NeuroFitness.completeExercise()"><i class="fas fa-check"></i> Done</button>
+            <button class="btn btn-ghost" onclick="NeuroFitness.skipExercise()"><i class="fas fa-forward"></i> Skip</button>
+            <button class="btn btn-ghost" onclick="NeuroFitness.stopSession()"><i class="fas fa-stop"></i> Stop</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="feat-card">
+        <div class="feat-card-header"><span class="feat-card-title">🏅 Desk Athlete Badges</span></div>
+        <div class="feat-grid-4" id="fitness-badges"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Emergency break modal -->
+<div class="feat-modal-backdrop" id="emergency-modal">
+  <div class="feat-modal" style="text-align:center;">
+    <div class="feat-modal-header">
+      <span class="feat-modal-title">⚡ 2-Minute Emergency Break</span>
+      <button class="feat-modal-close" onclick="NeuroFitness.stopEmergency()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="emergency-content"></div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/neurofitness.js"></script>
+</body>
+</html>

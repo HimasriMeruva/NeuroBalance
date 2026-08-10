@@ -1,0 +1,299 @@
+/* ============================================================
+   NeuroWisdom — Premium AI Wisdom & Growth CSS
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&display=swap');
+
+/* ── Theme Tokens ────────────────────────────────────────── */
+:root {
+  --nw-gold:    #F59E0B;
+  --nw-saffron: #EA580C;
+  --nw-deep:    #7C3AED;
+  --nw-teal:    #0D9488;
+  --nw-rose:    #E11D48;
+  --nw-grad:    linear-gradient(135deg,#F59E0B,#EA580C,#E11D48);
+  --nw-grad-cool: linear-gradient(135deg,#6366F1,#7C3AED,#06B6D4);
+  --nw-grad-warm: linear-gradient(135deg,#F59E0B,#FBBF24,#FCD34D);
+  --nw-serif: 'Playfair Display', Georgia, serif;
+}
+
+/* ── XP / Streak Pills ───────────────────────────────────── */
+.nw-xp-pill {
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);
+  color:#F59E0B;padding:5px 14px;border-radius:100px;
+  font-size:0.8rem;font-weight:800;
+}
+.nw-streak-pill {
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.3);
+  color:#F97316;padding:5px 14px;border-radius:100px;
+  font-size:0.8rem;font-weight:800;
+}
+
+/* ── Hero ────────────────────────────────────────────────── */
+.nw-hero {
+  position:relative;border-radius:24px;overflow:hidden;margin-bottom:20px;
+  background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(234,88,12,0.1),rgba(139,92,246,0.12));
+  border:1px solid rgba(245,158,11,0.2);min-height:220px;
+}
+.nw-hero-bg {
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(ellipse 60% 60% at 80% 50%,rgba(245,158,11,0.12) 0%,transparent 70%),
+    linear-gradient(rgba(255,255,255,0.015) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px);
+  background-size:100% 100%,40px 40px,40px 40px;
+}
+.nw-hero-inner { position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:36px 44px;gap:24px;flex-wrap:wrap; }
+.nw-hero-left  { flex:1;min-width:300px; }
+.nw-hero-right { flex-shrink:0; }
+.nw-hero-badge {
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);
+  color:#F59E0B;padding:5px 14px;border-radius:100px;
+  font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;
+}
+.nw-hero-title { font-family:var(--nw-serif);font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;margin-bottom:8px;color:var(--text); }
+.nw-hero-title p { color:var(--text-muted);font-family:'Inter',sans-serif;font-size:0.9rem;font-weight:400;margin-bottom:0; }
+.nw-gradient-text { background:var(--nw-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+
+/* ── NeuroGuru Card ──────────────────────────────────────── */
+.nw-guru-avatar {
+  width:70px;height:70px;background:var(--nw-grad-cool);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;
+  margin:0 auto 8px;box-shadow:0 0 30px rgba(99,102,241,0.4);
+  animation:nb-pulse 2s ease-in-out infinite;
+}
+.nw-guru-name  { text-align:center;font-weight:800;font-size:0.9rem;color:var(--text); }
+.nw-guru-msg   { font-size:0.82rem;color:var(--text-muted);text-align:center;margin-top:6px;font-style:italic;max-width:200px; }
+#nw-guru-card  { background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:16px;padding:20px 24px; }
+
+/* ── Stats Row ───────────────────────────────────────────── */
+.nw-stats-row { display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px; }
+.nw-stat {
+  background:var(--bg-2);border:1px solid var(--border);border-radius:14px;
+  padding:16px 12px;text-align:center;transition:var(--transition);
+}
+.nw-stat:hover { transform:translateY(-3px);border-color:rgba(245,158,11,0.3);box-shadow:0 8px 24px rgba(0,0,0,0.2); }
+.nw-stat-icon  { font-size:1.5rem;margin-bottom:6px;display:block; }
+.nw-stat-val   { font-size:1.4rem;font-weight:900;color:var(--text);letter-spacing:-0.03em;display:block;line-height:1; }
+.nw-stat-lbl   { font-size:0.68rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-top:4px;display:block; }
+
+/* ── Cards ───────────────────────────────────────────────── */
+.nw-card {
+  background:var(--bg-2);border:1px solid var(--border);border-radius:18px;
+  padding:22px;transition:var(--transition);margin-bottom:0;
+}
+.nw-card:hover { border-color:rgba(245,158,11,0.2);box-shadow:0 8px 28px rgba(0,0,0,0.25); }
+.nw-card-badge-top {
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.25);
+  color:var(--primary-light);padding:4px 12px;border-radius:100px;
+  font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  margin-bottom:14px;
+}
+
+/* ── Grids ───────────────────────────────────────────────── */
+.nw-grid-2 { display:grid;grid-template-columns:1fr 1fr;gap:18px; }
+.nw-grid-3 { display:grid;grid-template-columns:repeat(3,1fr);gap:16px; }
+
+/* ── Daily Wisdom ────────────────────────────────────────── */
+.nw-daily-wisdom-card { background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(234,88,12,0.06));border-color:rgba(245,158,11,0.2); }
+.nw-daily-quote { font-family:var(--nw-serif);font-size:1.15rem;font-style:italic;color:var(--text);line-height:1.7;margin-bottom:10px; }
+.nw-daily-author { font-size:0.8rem;color:var(--nw-gold);font-weight:700; }
+
+/* ── Gita Verse ──────────────────────────────────────────── */
+.nw-gita-quick-card { background:linear-gradient(135deg,rgba(139,92,246,0.1),rgba(99,102,241,0.06));border-color:rgba(139,92,246,0.2); }
+.nw-verse-sanskrit {
+  font-family:var(--nw-serif);font-size:1.05rem;font-style:italic;color:var(--nw-gold);
+  margin-bottom:8px;line-height:1.6;border-left:3px solid var(--nw-gold);padding-left:12px;
+}
+.nw-verse-english { font-size:0.85rem;color:var(--text-muted);margin-bottom:10px;line-height:1.7; }
+.nw-verse-apply   { font-size:0.82rem;color:var(--text);font-weight:600;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:10px;padding:10px 14px;line-height:1.6; }
+
+/* ── Missions ────────────────────────────────────────────── */
+.nw-mission-item {
+  display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);
+}
+.nw-mission-item:last-child { border-bottom:none; }
+.nw-mission-check { width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:var(--transition-spring); }
+.nw-mission-check.done { background:var(--accent);border-color:var(--accent);color:#fff;font-size:0.65rem; }
+.nw-mission-check:hover:not(.done) { border-color:#10B981;background:rgba(16,185,129,0.1); }
+.nw-mission-text  { flex:1;font-size:0.85rem;color:var(--text-muted); }
+.nw-mission-text.done { text-decoration:line-through;opacity:0.5; }
+.nw-mission-source { font-size:0.68rem;color:var(--nw-gold);font-weight:700;flex-shrink:0; }
+.nw-mission-xp { font-size:0.7rem;font-weight:700;color:var(--warning);background:rgba(245,158,11,0.1);padding:2px 8px;border-radius:100px;flex-shrink:0; }
+
+/* ── Stories Grid ────────────────────────────────────────── */
+.nw-stories-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-bottom:28px; }
+.nw-story-card {
+  background:var(--bg-2);border:1px solid var(--border);border-radius:18px;overflow:hidden;
+  cursor:pointer;transition:var(--transition);position:relative;
+}
+.nw-story-card:hover { transform:translateY(-5px);box-shadow:0 16px 48px rgba(0,0,0,0.35);border-color:rgba(245,158,11,0.3); }
+.nw-story-cover {
+  height:150px;display:flex;align-items:center;justify-content:center;font-size:4.5rem;
+  background:linear-gradient(135deg,rgba(245,158,11,0.2),rgba(139,92,246,0.15));
+  position:relative;overflow:hidden;
+}
+.nw-story-cover-bg { position:absolute;inset:0;opacity:0.15; }
+.nw-story-emoji { position:relative;z-index:1;animation:nb-float 4s ease-in-out infinite; }
+.nw-story-body  { padding:16px; }
+.nw-story-title { font-size:0.95rem;font-weight:800;color:var(--text);margin-bottom:4px;font-family:var(--nw-serif); }
+.nw-story-desc  { font-size:0.78rem;color:var(--text-muted);line-height:1.5;margin-bottom:10px; }
+.nw-story-meta  { display:flex;gap:6px;flex-wrap:wrap; }
+.nw-story-tag   { font-size:0.68rem;font-weight:700;padding:2px 8px;border-radius:100px;border:1px solid var(--border);color:var(--text-muted); }
+.nw-story-read-btn { width:100%;margin-top:10px;padding:8px;background:var(--gradient-primary);color:#fff;border:none;border-radius:100px;cursor:pointer;font-family:inherit;font-weight:700;font-size:0.8rem;transition:var(--transition); }
+.nw-story-read-btn:hover { opacity:0.9;transform:scale(1.02); }
+.nw-story-completed-badge { position:absolute;top:10px;right:10px;background:rgba(16,185,129,0.9);color:#fff;font-size:0.7rem;font-weight:700;padding:3px 8px;border-radius:100px; }
+
+/* ── Category Filter ─────────────────────────────────────── */
+.nw-category-filter {
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;
+  background:var(--bg-3);border-radius:12px;padding:8px;
+}
+.nw-cat-btn {
+  padding:8px 16px;border-radius:100px;border:none;background:none;
+  font-family:inherit;font-size:0.82rem;font-weight:600;color:var(--text-muted);cursor:pointer;
+  transition:var(--transition);white-space:nowrap;
+}
+.nw-cat-btn:hover { background:var(--surface);color:var(--text); }
+.nw-cat-btn.active { background:var(--bg-2);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,0.2); }
+
+/* ── Story Reader ────────────────────────────────────────── */
+.nw-story-reader { background:var(--bg-2);border:1px solid var(--border);border-radius:18px;overflow:hidden; }
+.nw-reader-header { display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--border); }
+.nw-reader-meta { flex:1;padding:0 16px;font-size:0.8rem;color:var(--text-muted);text-align:center; }
+.nw-reader-progress-bar { height:4px;background:var(--bg-3); }
+#reader-progress-fill { height:100%;background:var(--nw-grad);transition:width 0.3s; }
+.nw-story-content { padding:36px 44px;font-size:1rem;color:var(--text);line-height:1.9;max-width:780px;margin:0 auto;font-family:var(--nw-serif); }
+.nw-story-content h2 { font-size:1.4rem;color:var(--text);margin:24px 0 12px; }
+.nw-story-content p  { margin-bottom:16px; }
+
+/* ── AI Analysis ─────────────────────────────────────────── */
+.nw-ai-analysis { background:linear-gradient(135deg,rgba(99,102,241,0.08),rgba(6,182,212,0.05));border:1px solid rgba(99,102,241,0.2);border-radius:16px;padding:28px;margin:0 44px 32px; }
+.nw-ai-section { margin-bottom:18px; }
+.nw-ai-section h4 { font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--primary-light);margin-bottom:8px;display:flex;align-items:center;gap:6px; }
+.nw-ai-section p  { font-size:0.9rem;color:var(--text-muted);line-height:1.7; }
+.nw-ai-tags { display:flex;gap:8px;flex-wrap:wrap; }
+.nw-ai-tag  { background:rgba(245,158,11,0.12);color:#F59E0B;border:1px solid rgba(245,158,11,0.25);padding:3px 12px;border-radius:100px;font-size:0.75rem;font-weight:700; }
+.nw-challenge-box { background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(6,182,212,0.05));border:1px solid rgba(16,185,129,0.25);border-radius:12px;padding:14px 18px;margin-top:8px; }
+
+/* ── Gita Section ────────────────────────────────────────── */
+.nw-gita-hero { background:linear-gradient(135deg,rgba(139,92,246,0.25),rgba(245,158,11,0.15));border-radius:18px;margin-bottom:20px;overflow:hidden;border:1px solid rgba(139,92,246,0.25); }
+.nw-gita-hero-bg { position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(245,158,11,0.1),transparent); }
+.nw-verse-card { background:linear-gradient(135deg,rgba(139,92,246,0.1),rgba(99,102,241,0.05));border-color:rgba(139,92,246,0.25);padding:28px; }
+.nw-full-verse-sanskrit { font-family:var(--nw-serif);font-size:1.3rem;font-style:italic;color:var(--nw-gold);line-height:1.8;border-left:4px solid var(--nw-gold);padding-left:16px;margin-bottom:12px; }
+.nw-full-verse-transliteration { font-style:italic;color:var(--text-muted);font-size:0.9rem;margin-bottom:10px; }
+.nw-full-verse-meaning { font-size:0.95rem;color:var(--text);line-height:1.8;margin-bottom:14px; }
+.nw-full-verse-apply { background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:12px;padding:14px;font-size:0.85rem;color:var(--text);line-height:1.7; }
+.nw-gita-list { display:flex;flex-direction:column;gap:8px;max-height:400px;overflow-y:auto; }
+.nw-gita-list-item { padding:12px 14px;background:var(--bg-3);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:var(--transition); }
+.nw-gita-list-item:hover { border-color:rgba(245,158,11,0.3);background:rgba(245,158,11,0.05); }
+.nw-gita-list-item.active { border-color:var(--nw-gold);background:rgba(245,158,11,0.08); }
+
+/* ── Morning Capsule ─────────────────────────────────────── */
+.nw-morning-hero { background:linear-gradient(135deg,#F59E0B20,#EA580C15,#7C3AED12);border:1px solid rgba(245,158,11,0.2);border-radius:18px;margin-bottom:20px;padding:40px;text-align:center;position:relative;overflow:hidden; }
+.nw-sunrise-anim { font-size:3.5rem;animation:nb-float 3s ease-in-out infinite; }
+.nw-morning-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px; }
+.nw-capsule-item { background:var(--bg-2);border:1px solid var(--border);border-radius:16px;padding:22px;transition:var(--transition); }
+.nw-capsule-item:hover { border-color:rgba(245,158,11,0.3);transform:translateY(-2px); }
+.nw-capsule-icon { font-size:2rem;margin-bottom:10px;display:block; }
+.nw-capsule-label { font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--nw-gold);margin-bottom:6px; }
+.nw-capsule-content { font-size:0.9rem;color:var(--text);line-height:1.7; }
+
+/* ── Night Reflection ────────────────────────────────────── */
+.nw-night-hero { background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(30,20,60,0.6));border:1px solid rgba(99,102,241,0.2);border-radius:18px;margin-bottom:20px;padding:40px;text-align:center; }
+.nw-stars-anim { font-size:2.5rem;letter-spacing:8px;animation:nb-pulse 3s ease-in-out infinite; }
+.nw-refl-streak { display:inline-flex;align-items:center;gap:6px;background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.2);color:#F97316;padding:4px 12px;border-radius:100px;font-size:0.75rem;font-weight:700; }
+.nw-refl-question { margin-bottom:14px; }
+.nw-refl-question label { font-size:0.82rem;font-weight:700;color:var(--text-muted);display:flex;align-items:center;gap:6px;margin-bottom:6px; }
+.nw-refl-question textarea, .nw-refl-question select { width:100%;background:var(--bg-3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:inherit;font-size:0.88rem;resize:vertical;outline:none;transition:border-color 0.2s; }
+.nw-refl-question textarea:focus, .nw-refl-question select:focus { border-color:var(--primary); }
+
+/* ── Missions Grid ───────────────────────────────────────── */
+.nw-missions-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px; }
+.nw-missions-hero { background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(234,88,12,0.1));border:1px solid rgba(245,158,11,0.2);border-radius:18px;margin-bottom:8px;position:relative;overflow:hidden; }
+.nw-mission-card { background:var(--bg-2);border:1px solid var(--border);border-radius:16px;padding:22px;position:relative;overflow:hidden;transition:var(--transition); }
+.nw-mission-card:hover { transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.25); }
+.nw-mission-card.completed { border-color:rgba(16,185,129,0.4);background:linear-gradient(135deg,rgba(16,185,129,0.06),transparent); }
+.nw-mission-card-icon { font-size:2.4rem;margin-bottom:10px; }
+.nw-mission-card-title { font-size:0.95rem;font-weight:800;margin-bottom:4px;color:var(--text); }
+.nw-mission-card-source { font-size:0.75rem;color:var(--nw-gold);font-weight:700;margin-bottom:8px; }
+.nw-mission-card-desc { font-size:0.82rem;color:var(--text-muted);line-height:1.6;margin-bottom:14px; }
+.nw-mission-card-rewards { display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px; }
+.nw-mission-card-reward { font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:100px;background:rgba(245,158,11,0.12);color:#F59E0B;border:1px solid rgba(245,158,11,0.2); }
+.nw-mission-complete-btn { width:100%;padding:9px;background:var(--gradient-primary);color:#fff;border:none;border-radius:100px;cursor:pointer;font-family:inherit;font-weight:700;font-size:0.82rem;transition:var(--transition); }
+.nw-mission-complete-btn:hover { opacity:0.9; }
+.nw-mission-complete-btn:disabled { opacity:0.5;cursor:default; }
+
+/* ── Legends ─────────────────────────────────────────────── */
+.nw-legends-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px; }
+.nw-legends-header { background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(139,92,246,0.12));border:1px solid rgba(245,158,11,0.2);border-radius:18px;margin-bottom:20px;position:relative;overflow:hidden; }
+.nw-legend-card { background:var(--bg-2);border:1px solid var(--border);border-radius:18px;overflow:hidden;cursor:pointer;transition:var(--transition); }
+.nw-legend-card:hover { transform:translateY(-5px);box-shadow:0 16px 48px rgba(0,0,0,0.3);border-color:rgba(245,158,11,0.3); }
+.nw-legend-cover { height:160px;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative; }
+.nw-legend-body  { padding:18px; }
+.nw-legend-name  { font-size:1rem;font-weight:800;color:var(--text);font-family:var(--nw-serif);margin-bottom:4px; }
+.nw-legend-title { font-size:0.75rem;color:var(--nw-gold);font-weight:700;margin-bottom:8px; }
+.nw-legend-quote { font-size:0.8rem;font-style:italic;color:var(--text-muted);line-height:1.5;margin-bottom:12px;border-left:2px solid var(--nw-gold);padding-left:10px; }
+.nw-legend-progress { height:4px;background:var(--bg-3);border-radius:100px;overflow:hidden;margin-bottom:8px; }
+.nw-legend-progress-fill { height:100%;background:var(--nw-grad);border-radius:100px; }
+.nw-legend-progress-lbl { font-size:0.7rem;color:var(--text-muted); }
+.nw-legend-profile { background:var(--bg-2);border:1px solid var(--border);border-radius:18px;overflow:hidden; }
+.nw-profile-header { display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border); }
+.nw-profile-hero { display:flex;gap:20px;align-items:flex-start;padding:28px;flex-wrap:wrap; }
+.nw-profile-emoji { font-size:5rem;flex-shrink:0; }
+.nw-profile-info { flex:1;min-width:200px; }
+.nw-profile-tabs { display:flex;gap:4px;padding:0 22px;border-bottom:1px solid var(--border);overflow-x:auto; }
+.nw-profile-tab-btn { padding:10px 18px;border:none;background:none;color:var(--text-muted);font-family:inherit;font-size:0.85rem;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;transition:var(--transition);white-space:nowrap; }
+.nw-profile-tab-btn.active { color:var(--nw-gold);border-bottom-color:var(--nw-gold); }
+.nw-profile-content { padding:24px 28px; }
+.nw-timeline { display:flex;flex-direction:column;gap:0; }
+.nw-timeline-item { display:flex;gap:16px;padding-bottom:20px;position:relative; }
+.nw-timeline-item::before { content:'';position:absolute;left:14px;top:28px;bottom:0;width:2px;background:var(--border); }
+.nw-timeline-item:last-child::before { display:none; }
+.nw-timeline-dot { width:30px;height:30px;border-radius:50%;background:var(--nw-grad);display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:#fff;flex-shrink:0;z-index:1; }
+.nw-timeline-body h4 { font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:4px; }
+.nw-timeline-body p  { font-size:0.8rem;color:var(--text-muted);line-height:1.5; }
+.nw-habits-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px; }
+.nw-habit-item { background:var(--bg-3);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:0.82rem;color:var(--text); }
+.nw-habit-item::before { content:'→ ';color:var(--nw-gold); }
+
+/* ── Virtue Tracker ──────────────────────────────────────── */
+.nw-virtues-hero { background:linear-gradient(135deg,rgba(244,63,94,0.12),rgba(139,92,246,0.08));border:1px solid rgba(244,63,94,0.2);border-radius:18px;margin-bottom:20px;position:relative;overflow:hidden; }
+.nw-virtue-bar-row { display:flex;align-items:center;gap:12px;margin-bottom:12px; }
+.nw-virtue-label { min-width:110px;font-size:0.82rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:6px; }
+.nw-virtue-track { flex:1;height:10px;background:var(--bg-3);border-radius:100px;overflow:hidden; }
+.nw-virtue-fill  { height:100%;border-radius:100px;transition:width 1s cubic-bezier(0.4,0,0.2,1); }
+.nw-virtue-val   { min-width:40px;text-align:right;font-size:0.78rem;font-weight:700;color:var(--text); }
+.nw-virtue-level { font-size:0.65rem;font-weight:700;background:rgba(245,158,11,0.12);color:#F59E0B;padding:2px 8px;border-radius:100px;flex-shrink:0; }
+.nw-char-score { font-size:2rem;font-weight:900;background:var(--nw-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.04em; }
+
+/* ── NeuroGuru Chat ──────────────────────────────────────── */
+.nw-guru-chat-card { display:flex;flex-direction:column; }
+.nw-chat-messages { flex:1;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px;padding-right:4px; }
+.nw-chat-msg { display:flex;gap:8px;align-items:flex-end; }
+.nw-chat-msg.user { flex-direction:row-reverse; }
+.nw-chat-bubble { max-width:85%;padding:9px 13px;border-radius:14px;font-size:0.83rem;line-height:1.55; }
+.nw-chat-msg:not(.user) .nw-chat-bubble { background:var(--bg-3);border:1px solid var(--border);border-bottom-left-radius:4px;color:var(--text-muted); }
+.nw-chat-msg.user .nw-chat-bubble { background:var(--gradient-primary);color:#fff;border-bottom-right-radius:4px; }
+.nw-chat-input-row { display:flex;gap:8px; }
+
+/* ── Modals ──────────────────────────────────────────────── */
+.nw-modal-overlay { position:fixed;inset:0;z-index:8000;background:rgba(0,0,0,0.75);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;animation:nb-fadeIn 0.3s ease; }
+.nw-modal-overlay.hidden { display:none; }
+.nw-modal { background:var(--bg-2);border:1px solid var(--border);border-radius:24px;padding:36px;max-width:540px;width:100%;max-height:85vh;overflow-y:auto;animation:nb-scaleIn 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+.nw-achievement-overlay { position:fixed;bottom:24px;right:24px;z-index:9000;animation:nb-bounceIn 0.6s cubic-bezier(0.34,1.56,0.64,1); }
+.nw-achievement-overlay.hidden { display:none; }
+.nw-achievement-card { background:var(--bg-2);border:1px solid rgba(245,158,11,0.4);border-radius:16px;padding:18px 22px;box-shadow:0 8px 40px rgba(0,0,0,0.5),0 0 30px rgba(245,158,11,0.2);display:flex;align-items:center;gap:14px;max-width:320px; }
+.nw-ach-icon { font-size:2.2rem;animation:nb-spinOnce 0.8s ease; }
+
+/* ── Tab Content ─────────────────────────────────────────── */
+.nw-tab-content { animation:nb-fadeInUp 0.4s ease; }
+.nw-tab-content.hidden { display:none; }
+.nw-tabs .feat-tab { font-size:0.8rem;padding:8px 14px; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width:1000px) { .nw-stats-row { grid-template-columns:repeat(3,1fr); } .nw-grid-2 { grid-template-columns:1fr; } }
+@media (max-width:700px)  { .nw-stats-row { grid-template-columns:repeat(2,1fr); } .nw-stories-grid { grid-template-columns:1fr; } .nw-hero-inner { flex-direction:column; } }

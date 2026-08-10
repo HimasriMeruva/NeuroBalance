@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WisdomVerse – Story Library | NeuroBalance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/main.css"/>
+<link rel="stylesheet" href="../css/dashboard.css"/>
+<link rel="stylesheet" href="../css/features.css"/>
+<link rel="stylesheet" href="../css/animations.css"/>
+<link rel="stylesheet" href="../css/storylibrary.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div id="loading-screen" class="loading-screen">
+  <div class="loader-content">
+    <div class="loader-logo"><div class="loader-icon" style="background:linear-gradient(135deg,#F59E0B,#EF4444)"><i class="fas fa-book-open"></i></div><span>WisdomVerse</span></div>
+    <div class="loader-bar"><div class="loader-fill" style="background:linear-gradient(90deg,#F59E0B,#EF4444)"></div></div>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<div class="app-shell">
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a>
+    <button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="sidebar-user">
+    <div class="user-avatar" id="sb-avatar">U</div>
+    <div class="user-info"><strong class="sidebar-username">User</strong><small class="sidebar-email">user@app.com</small><div class="user-level"><i class="fas fa-star"></i> <span class="sidebar-level">Level 1</span></div></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section"><div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Recovery</div>
+      <a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a>
+      <a href="focus.html" class="nav-item"><i class="fas fa-bullseye"></i> Focus Mode</a>
+      <a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Wisdom</div>
+      <a href="neurowisdom.html" class="nav-item"><i class="fas fa-om"></i> NeuroWisdom</a>
+      <a href="storylibrary.html" class="nav-item active"><i class="fas fa-book-open"></i> Story Library</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">AI Vision</div>
+      <a href="visionfit.html" class="nav-item"><i class="fas fa-eye"></i> Vision AI Fitness</a>
+      <a href="wellness-challenge.html" class="nav-item"><i class="fas fa-star"></i> Wellness Challenge</a>
+    </div>
+    <div class="nav-section"><div class="nav-section-label">Account</div>
+      <a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+      <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);width:100%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<div class="main-content">
+  <header class="topbar">
+    <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+    <div>
+      <div class="topbar-title">📚 WisdomVerse Story Library</div>
+      <div class="topbar-subtitle">AI-curated stories for growth, wisdom, and digital wellness</div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-actions">
+      <span class="sl-stat-pill"><i class="fas fa-fire"></i> <span id="read-streak">0</span> day streak</span>
+      <span class="sl-stat-pill" style="background:rgba(99,102,241,0.12);border-color:rgba(99,102,241,0.25);color:var(--primary-light)"><i class="fas fa-star"></i> <span id="total-xp">0</span> XP</span>
+      <button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon" id="theme-icon"></i></button>
+    </div>
+  </header>
+
+  <div class="sl-page-wrap" id="sl-page-wrap">
+
+    <!-- ═══════ LIBRARY VIEW ═══════ -->
+    <div id="view-library">
+
+      <!-- Hero -->
+      <div class="sl-hero">
+        <div class="sl-hero-bg"></div>
+        <div class="sl-hero-content">
+          <div class="sl-hero-left">
+            <div class="sl-hero-badge"><i class="fas fa-robot"></i> AI-CURATED FOR YOU</div>
+            <h1>Every Story Changes<br><span class="sl-gold-text">Something in You</span></h1>
+            <p>Replace mindless scrolling with 500+ stories of wisdom, courage, and transformation. Read 5 minutes a day. Build a mind that no algorithm can distract.</p>
+            <div class="sl-hero-stats" id="hero-stats"></div>
+          </div>
+          <div class="sl-hero-ai-card" id="ai-recommendation-card">
+            <div class="sl-ai-header"><i class="fas fa-robot"></i> NeuroGuru Recommends</div>
+            <div class="sl-ai-story-preview" id="ai-rec-preview">Loading your personalized recommendation...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search + Filters Bar -->
+      <div class="sl-search-bar">
+        <div class="sl-search-wrap">
+          <i class="fas fa-search sl-search-icon"></i>
+          <input type="text" id="search-input" class="sl-search-input" placeholder="Search stories, characters, themes, wisdom..." oninput="SL.search(this.value)"/>
+          <button class="sl-search-clear hidden" id="search-clear" onclick="SL.clearSearch()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="sl-filter-row">
+          <select class="sl-select" id="sort-select" onchange="SL.sort(this.value)">
+            <option value="featured">⭐ Featured</option>
+            <option value="newest">🆕 Newest</option>
+            <option value="popular">🔥 Most Read</option>
+            <option value="shortest">⏱ Shortest</option>
+            <option value="xp">💎 Most XP</option>
+          </select>
+          <select class="sl-select" id="difficulty-select" onchange="SL.filterDifficulty(this.value)">
+            <option value="all">All Levels</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+          <select class="sl-select" id="mood-select" onchange="SL.filterMood(this.value)">
+            <option value="all">All Moods</option>
+            <option value="stressed">😤 Stressed</option>
+            <option value="unmotivated">😞 Unmotivated</option>
+            <option value="angry">😠 Angry</option>
+            <option value="sad">😢 Sad</option>
+            <option value="anxious">😰 Anxious</option>
+            <option value="distracted">🌀 Distracted</option>
+          </select>
+          <button class="sl-filter-btn" id="bookmarks-btn" onclick="SL.toggleBookmarksView()"><i class="fas fa-bookmark"></i> Saved</button>
+          <button class="sl-filter-btn" id="history-btn" onclick="SL.toggleHistoryView()"><i class="fas fa-history"></i> History</button>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="sl-category-scroll" id="category-tabs"></div>
+
+      <!-- Results info -->
+      <div class="sl-results-info" id="results-info"></div>
+
+      <!-- Stories Grid -->
+      <div class="sl-stories-grid" id="stories-grid"></div>
+
+      <!-- Pagination -->
+      <div class="sl-pagination" id="pagination"></div>
+    </div>
+
+    <!-- ═══════ READER VIEW ═══════ -->
+    <div id="view-reader" class="hidden">
+      <!-- Reader Toolbar -->
+      <div class="sl-reader-toolbar">
+        <button class="sl-reader-back" onclick="SL.closeReader()"><i class="fas fa-arrow-left"></i> Library</button>
+        <div class="sl-reader-title" id="reader-story-title">Story Title</div>
+        <div class="sl-reader-controls">
+          <button class="sl-reader-btn" onclick="SL.decreaseFontSize()" title="Decrease font size"><i class="fas fa-minus"></i></button>
+          <span class="sl-font-label" id="font-label">16px</span>
+          <button class="sl-reader-btn" onclick="SL.increaseFontSize()" title="Increase font size"><i class="fas fa-plus"></i></button>
+          <button class="sl-reader-btn" id="narrate-btn" onclick="SL.toggleNarration()" title="Text-to-speech"><i class="fas fa-volume-up"></i></button>
+          <button class="sl-reader-btn" id="bookmark-btn" onclick="SL.toggleBookmark()" title="Bookmark"><i class="fas fa-bookmark"></i></button>
+          <button class="sl-reader-btn" id="highlight-btn" onclick="SL.toggleHighlightMode()" title="Highlight text"><i class="fas fa-highlighter"></i></button>
+        </div>
+      </div>
+
+      <!-- Reading Progress -->
+      <div class="sl-reading-progress-wrap">
+        <div class="sl-reading-progress-bar" id="reading-progress-bar"></div>
+        <div class="sl-reading-progress-label"><span id="progress-label">0% read</span><span id="time-remaining">~0 min remaining</span></div>
+      </div>
+
+      <!-- Story Content -->
+      <div class="sl-reader-body">
+        <div class="sl-story-meta-header" id="story-meta-header"></div>
+        <div class="sl-story-text" id="story-text"></div>
+      </div>
+
+      <!-- AI Analysis (shown after reading) -->
+      <div class="sl-ai-analysis hidden" id="ai-analysis-section">
+        <div class="sl-ai-analysis-header">
+          <i class="fas fa-robot"></i>
+          <span>NeuroGuru AI Analysis</span>
+          <span class="sl-ai-thinking hidden" id="ai-thinking"><span></span><span></span><span></span></span>
+        </div>
+        <div class="sl-ai-analysis-body" id="ai-analysis-body"></div>
+      </div>
+
+      <!-- Daily Challenge Card -->
+      <div class="sl-challenge-card hidden" id="challenge-card"></div>
+
+      <!-- Reflection Section -->
+      <div class="sl-reflection-section hidden" id="reflection-section">
+        <div class="sl-reflection-header"><i class="fas fa-pen"></i> Your Reflection</div>
+        <div class="sl-reflection-question" id="reflection-question"></div>
+        <textarea class="sl-reflection-input" id="reflection-input" placeholder="Write your thoughts here..." rows="4"></textarea>
+        <button class="btn btn-primary" onclick="SL.saveReflection()"><i class="fas fa-save"></i> Save Reflection</button>
+      </div>
+
+      <!-- Story Complete Banner -->
+      <div class="sl-complete-banner hidden" id="complete-banner">
+        <div class="sl-complete-emoji">🎉</div>
+        <h3>Story Complete!</h3>
+        <div class="sl-complete-rewards" id="complete-rewards"></div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="SL.nextStory()"><i class="fas fa-forward"></i> Next Story</button>
+          <button class="btn btn-ghost" onclick="SL.closeReader()"><i class="fas fa-th"></i> Back to Library</button>
+        </div>
+      </div>
+
+      <!-- Highlights Panel -->
+      <div class="sl-highlights-panel" id="highlights-panel" style="display:none;">
+        <div class="sl-highlights-header"><i class="fas fa-highlighter"></i> Your Highlights</div>
+        <div id="highlights-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Narration Status Bar -->
+<div class="sl-narration-bar hidden" id="narration-bar">
+  <i class="fas fa-volume-up sl-narr-icon"></i>
+  <div class="sl-narr-progress"><div class="sl-narr-fill" id="narr-fill"></div></div>
+  <span id="narr-status">Listening...</span>
+  <button onclick="SL.stopNarration()" class="sl-narr-stop"><i class="fas fa-stop"></i></button>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/storylibrary.js"></script>
+</body>
+</html>

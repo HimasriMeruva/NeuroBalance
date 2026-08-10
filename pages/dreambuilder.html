@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>DreamBuilder – NeuroBalance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+<link rel="stylesheet" href="../css/animations.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="../css/features.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a>
+      <button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar">U</div>
+      <div class="user-info"><strong class="sidebar-username">User</strong><small class="sidebar-email">user@example.com</small><div class="user-level"><i class="fas fa-star"></i><span class="sidebar-level">Level 1</span></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section"><div class="nav-section-label">Main</div>
+        <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="assessment.html" class="nav-item"><i class="fas fa-clipboard-check"></i> Assessment</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Recovery</div>
+        <a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a>
+        <a href="focus.html" class="nav-item"><i class="fas fa-bullseye"></i> Focus Mode</a>
+        <a href="journal.html" class="nav-item"><i class="fas fa-book-open"></i> Journal</a>
+        <a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Brain Training</div>
+        <a href="neurogames.html" class="nav-item"><i class="fas fa-gamepad"></i> NeuroGames</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Life Modules</div>
+        <a href="skillsprint.html" class="nav-item"><i class="fas fa-bolt"></i> SkillSprint</a>
+        <a href="moodcanvas.html" class="nav-item"><i class="fas fa-palette"></i> MoodCanvas</a>
+        <a href="mindgarden.html" class="nav-item"><i class="fas fa-seedling"></i> MindGarden</a>
+        <a href="dreambuilder.html" class="nav-item active"><i class="fas fa-star"></i> DreamBuilder</a>
+        <a href="neurofitness.html" class="nav-item"><i class="fas fa-dumbbell"></i> NeuroFitness</a>
+        <a href="bookverse.html" class="nav-item"><i class="fas fa-book"></i> BookVerse</a>
+        <a href="mindlab.html" class="nav-item"><i class="fas fa-flask"></i> MindLab</a>
+        <a href="neuropet.html" class="nav-item"><i class="fas fa-paw"></i> NeuroPet</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">AI Vision</div>
+        <a href="visionfit.html" class="nav-item"><i class="fas fa-eye"></i> Vision AI Fitness <span style="font-size:0.55rem;background:linear-gradient(135deg,#6366F1,#10B981);color:#fff;padding:2px 5px;border-radius:4px;margin-left:4px;">NEW</span></a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Account</div>
+        <a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+        <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);width:100%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+      <div><div class="topbar-title">⭐ DreamBuilder</div><div class="topbar-subtitle">Turn your dreams into reality</div></div>
+      <div class="topbar-spacer"></div>
+      <button class="btn btn-primary btn-sm" onclick="DreamBuilder.openGoalWizard()"><i class="fas fa-plus"></i> New Goal</button>
+    </div>
+
+    <div style="padding:24px;max-width:1100px;">
+      <div class="feature-hero" style="background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(99,102,241,0.12));">
+        <div class="feature-hero-badge"><i class="fas fa-star"></i> DREAM BUILDER</div>
+        <h1>Build Your Dream Life</h1>
+        <p>Set goals, track progress, and see how your digital wellness journey accelerates your dreams</p>
+        <div style="margin-top:14px;padding:12px 16px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);border-radius:10px;display:inline-block;">
+          <span style="color:var(--warning);font-size:0.85rem;font-weight:600;" id="time-freed-msg">⚡ Reducing screen time by 2h/day frees 60h/month for your goals</span>
+        </div>
+        <div class="feature-hero-icon"><i class="fas fa-rocket"></i></div>
+      </div>
+
+      <!-- Time freed calculator -->
+      <div class="feat-card" style="margin-bottom:20px;">
+        <div class="feat-card-header"><span class="feat-card-title">⏱ Time Freed Calculator</span></div>
+        <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+          <div style="flex:1;min-width:200px;">
+            <label class="form-label">Hours of screen time reduced per day</label>
+            <input type="range" min="0.5" max="8" step="0.5" value="2" id="time-slider" oninput="DreamBuilder.calcTimeFreed(this.value)" style="width:100%;accent-color:var(--primary);">
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);"><span>30min</span><span>8h</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;min-width:240px;" id="time-freed-stats">
+            <div class="feat-stat"><div class="feat-stat-value" id="freed-daily">2h</div><div class="feat-stat-label">Daily</div></div>
+            <div class="feat-stat"><div class="feat-stat-value" id="freed-monthly">60h</div><div class="feat-stat-label">Monthly</div></div>
+            <div class="feat-stat"><div class="feat-stat-value" id="freed-yearly">730h</div><div class="feat-stat-label">Yearly</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="feat-tab-bar">
+        <button class="feat-tab active" onclick="DreamBuilder.filterGoals('all',this)">All Goals</button>
+        <button class="feat-tab" onclick="DreamBuilder.filterGoals('career',this)">💼 Career</button>
+        <button class="feat-tab" onclick="DreamBuilder.filterGoals('education',this)">📚 Education</button>
+        <button class="feat-tab" onclick="DreamBuilder.filterGoals('skills',this)">⚡ Skills</button>
+        <button class="feat-tab" onclick="DreamBuilder.filterGoals('personal',this)">💙 Personal</button>
+      </div>
+
+      <!-- Goals grid -->
+      <div id="goals-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:24px;"></div>
+      <div class="feat-empty" id="no-goals" style="display:none;">
+        <div class="feat-empty-icon">⭐</div>
+        <h3>No goals yet</h3>
+        <p>Create your first dream goal to get started</p>
+        <button class="btn btn-primary" onclick="DreamBuilder.openGoalWizard()" style="margin-top:16px;"><i class="fas fa-plus"></i> Add Goal</button>
+      </div>
+
+      <!-- Priority matrix + Gantt -->
+      <div class="feat-grid-2">
+        <div class="feat-card">
+          <div class="feat-card-header"><span class="feat-card-title">📊 Priority Matrix</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="background:rgba(244,63,94,0.08);border:1px solid rgba(244,63,94,0.2);border-radius:10px;padding:12px;">
+              <div style="font-size:0.75rem;font-weight:700;color:var(--danger);margin-bottom:6px;">🔴 URGENT + IMPORTANT</div>
+              <div id="matrix-ui" class="scroll-list" style="max-height:100px;"></div>
+            </div>
+            <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:10px;padding:12px;">
+              <div style="font-size:0.75rem;font-weight:700;color:var(--warning);margin-bottom:6px;">🟡 IMPORTANT</div>
+              <div id="matrix-i" class="scroll-list" style="max-height:100px;"></div>
+            </div>
+            <div style="background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.2);border-radius:10px;padding:12px;">
+              <div style="font-size:0.75rem;font-weight:700;color:var(--secondary);margin-bottom:6px;">🔵 URGENT</div>
+              <div id="matrix-u" class="scroll-list" style="max-height:100px;"></div>
+            </div>
+            <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:10px;padding:12px;">
+              <div style="font-size:0.75rem;font-weight:700;color:var(--accent);margin-bottom:6px;">🟢 LONG TERM</div>
+              <div id="matrix-lt" class="scroll-list" style="max-height:100px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-header"><span class="feat-card-title">📅 Goal Timeline</span></div>
+          <div id="gantt-chart" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Goal wizard modal -->
+<div class="feat-modal-backdrop" id="goal-modal">
+  <div class="feat-modal">
+    <div class="feat-modal-header">
+      <span class="feat-modal-title" id="modal-goal-title">✨ Create New Goal</span>
+      <button class="feat-modal-close" onclick="document.getElementById('goal-modal').classList.remove('open')"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="goal-form">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+        <button class="btn btn-ghost btn-sm" data-cat="career" onclick="DreamBuilder.selectCat('career',this)">💼 Career</button>
+        <button class="btn btn-ghost btn-sm" data-cat="education" onclick="DreamBuilder.selectCat('education',this)">📚 Education</button>
+        <button class="btn btn-ghost btn-sm" data-cat="skills" onclick="DreamBuilder.selectCat('skills',this)">⚡ Skills</button>
+        <button class="btn btn-ghost btn-sm" data-cat="personal" onclick="DreamBuilder.selectCat('personal',this)">💙 Personal</button>
+      </div>
+      <div class="form-group"><label class="form-label">Goal Title</label><input class="form-input" id="goal-title" placeholder="e.g. Learn Python Programming"/></div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="goal-desc" rows="2" placeholder="What does achieving this goal mean to you?" style="min-height:70px;"></textarea></div>
+      <div class="feat-grid-2">
+        <div class="form-group"><label class="form-label">Deadline</label><input class="form-input" id="goal-deadline" type="date"/></div>
+        <div class="form-group"><label class="form-label">Daily time (hours)</label><input class="form-input" id="goal-daily" type="number" min="0.25" max="8" step="0.25" value="1" placeholder="1"/></div>
+      </div>
+      <div class="form-group"><label class="form-label">Icon + Color</label>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <input class="form-input" id="goal-icon" placeholder="Emoji icon e.g. 🎯" style="width:80px;"/>
+          <input type="color" id="goal-color" value="#6366F1" style="width:48px;height:40px;border:none;background:none;cursor:pointer;"/>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Priority</label>
+        <select class="form-select" id="goal-priority">
+          <option value="ui">🔴 Urgent + Important</option>
+          <option value="i">🟡 Important (not urgent)</option>
+          <option value="u">🔵 Urgent (not important)</option>
+          <option value="lt" selected>🟢 Long Term</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Milestones (one per line, max 5)</label>
+        <textarea class="form-textarea" id="goal-milestones" rows="4" placeholder="Research the topic&#10;Complete beginner course&#10;Build first project&#10;Share with community&#10;Land first opportunity" style="min-height:100px;"></textarea>
+      </div>
+      <div id="goal-ai-quote" style="padding:12px;background:rgba(99,102,241,0.08);border-radius:10px;margin-bottom:16px;font-size:0.82rem;font-style:italic;color:var(--text-muted);display:none;"></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" onclick="DreamBuilder.saveGoal()" style="flex:1;"><i class="fas fa-check"></i> Save Goal</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('goal-modal').classList.remove('open')">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Goal details modal -->
+<div class="feat-modal-backdrop" id="goal-detail-modal">
+  <div class="feat-modal">
+    <div class="feat-modal-header">
+      <span class="feat-modal-title" id="detail-goal-title">Goal Details</span>
+      <button class="feat-modal-close" onclick="document.getElementById('goal-detail-modal').classList.remove('open')"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="goal-detail-body"></div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/dreambuilder.js"></script>
+</body>
+</html>

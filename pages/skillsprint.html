@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>SkillSprint – NeuroBalance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+<link rel="stylesheet" href="../css/animations.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="../css/features.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a>
+      <button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sb-avatar">U</div>
+      <div class="user-info"><strong class="sidebar-username">User</strong><small class="sidebar-email">user@example.com</small><div class="user-level"><i class="fas fa-star"></i> <span class="sidebar-level">Level 1</span></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section"><div class="nav-section-label">Main</div>
+        <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="assessment.html" class="nav-item"><i class="fas fa-clipboard-check"></i> Assessment</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Recovery</div>
+        <a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a>
+        <a href="focus.html" class="nav-item"><i class="fas fa-bullseye"></i> Focus Mode</a>
+        <a href="journal.html" class="nav-item"><i class="fas fa-book-open"></i> Journal</a>
+        <a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Brain Training</div>
+        <a href="neurogames.html" class="nav-item"><i class="fas fa-gamepad"></i> NeuroGames</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Life Modules</div>
+        <a href="skillsprint.html" class="nav-item active"><i class="fas fa-bolt"></i> SkillSprint</a>
+        <a href="moodcanvas.html" class="nav-item"><i class="fas fa-palette"></i> MoodCanvas</a>
+        <a href="mindgarden.html" class="nav-item"><i class="fas fa-seedling"></i> MindGarden</a>
+        <a href="dreambuilder.html" class="nav-item"><i class="fas fa-star"></i> DreamBuilder</a>
+        <a href="neurofitness.html" class="nav-item"><i class="fas fa-dumbbell"></i> NeuroFitness</a>
+        <a href="bookverse.html" class="nav-item"><i class="fas fa-book"></i> BookVerse</a>
+        <a href="mindlab.html" class="nav-item"><i class="fas fa-flask"></i> MindLab</a>
+        <a href="neuropet.html" class="nav-item"><i class="fas fa-paw"></i> NeuroPet</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">AI Vision</div>
+        <a href="visionfit.html" class="nav-item"><i class="fas fa-eye"></i> Vision AI Fitness <span style="font-size:0.55rem;background:linear-gradient(135deg,#6366F1,#10B981);color:#fff;padding:2px 5px;border-radius:4px;margin-left:4px;">NEW</span></a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Account</div>
+        <a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+        <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);width:100%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Main -->
+  <div class="main-content">
+    <div class="topbar">
+      <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+      <div>
+        <div class="topbar-title">⚡ SkillSprint</div>
+        <div class="topbar-subtitle">Micro-learning for big gains</div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-actions">
+        <span class="feat-xp-pill" id="xp-display"><i class="fas fa-bolt"></i> <span id="xp-val">0</span> XP</span>
+        <span class="feat-streak" id="streak-display"><i class="fas fa-fire"></i> <span id="streak-val">0</span> day streak</span>
+      </div>
+    </div>
+
+    <div style="padding:24px;max-width:1100px;">
+      <!-- Hero -->
+      <div class="feature-hero">
+        <div class="feature-hero-badge"><i class="fas fa-bolt"></i> SKILL SPRINT</div>
+        <h1>Learn Something New Every Day</h1>
+        <p>5 tracks • 50+ questions • Timed quizzes • XP rewards • Streak tracking</p>
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="SkillSprint.startSprint()"><i class="fas fa-rocket"></i> Sprint Mode (5 Q)</button>
+          <button class="btn btn-ghost" onclick="SkillSprint.showLeaderboard()"><i class="fas fa-trophy"></i> Leaderboard</button>
+        </div>
+        <div class="feature-hero-icon"><i class="fas fa-graduation-cap"></i></div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="feat-stat-row" style="margin-bottom:24px;">
+        <div class="feat-stat"><div class="feat-stat-value" id="stat-total">0</div><div class="feat-stat-label">Questions Answered</div></div>
+        <div class="feat-stat"><div class="feat-stat-value" id="stat-accuracy">0%</div><div class="feat-stat-label">Accuracy</div></div>
+        <div class="feat-stat"><div class="feat-stat-value" id="stat-daily">0/10</div><div class="feat-stat-label">Daily Goal</div></div>
+        <div class="feat-stat"><div class="feat-stat-value" id="stat-best-streak">0</div><div class="feat-stat-label">Best Streak</div></div>
+      </div>
+
+      <!-- Daily goal progress -->
+      <div class="feat-card" style="margin-bottom:24px;">
+        <div class="feat-card-header">
+          <span class="feat-card-title">📅 Daily Learning Goal</span>
+          <span class="tag purple" id="daily-goal-tag">0 / 10 Questions</span>
+        </div>
+        <div class="feat-progress">
+          <div class="feat-progress-track"><div class="feat-progress-fill" id="daily-progress-fill" style="width:0%"></div></div>
+        </div>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;" id="ai-recommendation">💡 AI Recommendation: Start with your weakest track to improve fastest!</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="feat-tab-bar" id="track-tabs">
+        <button class="feat-tab active" data-track="coding" onclick="SkillSprint.selectTrack('coding',this)"><i class="fas fa-code"></i> Coding</button>
+        <button class="feat-tab" data-track="vocabulary" onclick="SkillSprint.selectTrack('vocabulary',this)"><i class="fas fa-book"></i> Vocabulary</button>
+        <button class="feat-tab" data-track="aptitude" onclick="SkillSprint.selectTrack('aptitude',this)"><i class="fas fa-brain"></i> Aptitude</button>
+        <button class="feat-tab" data-track="gk" onclick="SkillSprint.selectTrack('gk',this)"><i class="fas fa-globe"></i> General Knowledge</button>
+        <button class="feat-tab" data-track="language" onclick="SkillSprint.selectTrack('language',this)"><i class="fas fa-language"></i> Language</button>
+      </div>
+
+      <!-- Track info + start -->
+      <div class="feat-grid-2" style="margin-bottom:24px;">
+        <div class="feat-card" id="track-info-card">
+          <div class="feat-card-header">
+            <div>
+              <div class="feat-card-title" id="track-title">💻 Coding Puzzles</div>
+              <p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;" id="track-desc">Logic, output prediction, and debugging challenges</p>
+            </div>
+            <div class="feat-card-icon purple"><i class="fas fa-code"></i></div>
+          </div>
+          <div class="feat-progress" style="margin-bottom:14px;">
+            <div class="feat-progress-label"><span>Mastery</span><span id="track-mastery">0%</span></div>
+            <div class="feat-progress-track"><div class="feat-progress-fill" id="track-progress-fill" style="width:0%"></div></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="SkillSprint.startQuiz('easy')"><i class="fas fa-play"></i> Easy</button>
+            <button class="btn btn-ghost btn-sm" onclick="SkillSprint.startQuiz('medium')"><i class="fas fa-fire"></i> Medium</button>
+            <button class="btn btn-ghost btn-sm" onclick="SkillSprint.startQuiz('hard')"><i class="fas fa-skull"></i> Hard</button>
+          </div>
+        </div>
+
+        <!-- Weekly chart -->
+        <div class="feat-card">
+          <div class="feat-card-header"><span class="feat-card-title">📈 Weekly Progress</span></div>
+          <canvas id="weekly-chart" height="120"></canvas>
+        </div>
+      </div>
+
+      <!-- Quiz area (hidden until started) -->
+      <div id="quiz-area" style="display:none;">
+        <div class="feat-card" style="margin-bottom:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div>
+              <span class="tag purple" id="quiz-track-label">Coding</span>
+              <span class="tag orange" style="margin-left:6px;" id="quiz-diff-label">Easy</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:0.85rem;color:var(--text-muted);">Q <span id="q-num">1</span> / <span id="q-total">5</span></span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <i class="fas fa-clock" style="color:var(--warning);"></i>
+                <span id="timer-val" style="font-size:1.1rem;font-weight:700;color:var(--warning);">30</span>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="SkillSprint.endQuiz()"><i class="fas fa-times"></i> Exit</button>
+            </div>
+          </div>
+          <!-- Timer bar -->
+          <div style="height:4px;background:var(--bg-4);border-radius:4px;margin-bottom:20px;">
+            <div id="timer-bar" style="height:100%;background:var(--warning);border-radius:4px;width:100%;transition:width 1s linear;"></div>
+          </div>
+          <div class="question-text" id="question-text">Loading question...</div>
+          <div class="question-options" id="options-grid"></div>
+          <div id="explanation-box" style="display:none;margin-top:16px;padding:14px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:10px;font-size:0.85rem;color:var(--text);">
+            <strong style="color:var(--primary-light);">Explanation:</strong> <span id="explanation-text"></span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button class="btn btn-primary" id="next-btn" onclick="SkillSprint.nextQuestion()" style="display:none;"><i class="fas fa-arrow-right"></i> Next Question</button>
+        </div>
+      </div>
+
+      <!-- Track history per track -->
+      <div class="feat-card">
+        <div class="feat-card-header"><span class="feat-card-title">🏆 All Tracks Overview</span></div>
+        <div id="tracks-overview"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Feedback overlay -->
+<div class="feedback-overlay" id="feedback-overlay">
+  <span class="feedback-icon" id="feedback-icon"></span>
+</div>
+
+<!-- Leaderboard modal -->
+<div class="feat-modal-backdrop" id="leaderboard-modal">
+  <div class="feat-modal">
+    <div class="feat-modal-header">
+      <span class="feat-modal-title">🏆 Leaderboard & Personal Bests</span>
+      <button class="feat-modal-close" onclick="document.getElementById('leaderboard-modal').classList.remove('open')"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="leaderboard-content"></div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/skillsprint.js"></script>
+</body>
+</html>

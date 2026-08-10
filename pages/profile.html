@@ -1,0 +1,252 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile – NeuroBalance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css"/><link rel="stylesheet" href="../css/animations.css"/><link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen"><div class="loader-content"><div class="loader-logo"><div class="loader-icon"><i class="fas fa-brain"></i></div><span>NeuroBalance</span></div><div class="loader-bar"><div class="loader-fill"></div></div></div></div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header"><a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a><button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button></div>
+      <div class="sidebar-user"><div class="user-avatar" id="sb-avatar">U</div><div class="user-info"><strong class="sidebar-username">User</strong><small class="sidebar-email">user@example.com</small><div class="user-level"><i class="fas fa-star"></i> <span class="sidebar-level">Level 1</span></div></div></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section"><div class="nav-section-label">Main</div><a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a><a href="assessment.html" class="nav-item"><i class="fas fa-clipboard-check"></i> Assessment</a><a href="analytics.html" class="nav-item"><i class="fas fa-chart-bar"></i> Analytics</a></div>
+        <div class="nav-section"><div class="nav-section-label">Recovery</div><a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a><a href="focus.html" class="nav-item"><i class="fas fa-bullseye"></i> Focus Mode</a><a href="journal.html" class="nav-item"><i class="fas fa-book-open"></i> Journal</a><a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a></div>
+        <div class="nav-section"><div class="nav-section">
+          <div class="nav-section-label">Brain Training</div>
+          <a href="neurogames.html" class="nav-item"><i class="fas fa-gamepad"></i> NeuroGames <span class="nav-badge" style="background:linear-gradient(135deg,#6366F1,#06B6D4);font-size:0.55rem;padding:2px 5px;">NEW</span></a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Wellness</div><a href="reports.html" class="nav-item"><i class="fas fa-file-alt"></i> Reports</a><a href="emergency.html" class="nav-item"><i class="fas fa-heartbeat"></i> Emergency Center</a></div>
+        <div class="nav-section"><div class="nav-section-label">AI Vision</div>
+        <a href="visionfit.html" class="nav-item"><i class="fas fa-eye"></i> Vision AI Fitness <span style="font-size:0.55rem;background:linear-gradient(135deg,#6366F1,#10B981);color:#fff;padding:2px 5px;border-radius:4px;margin-left:4px;">NEW</span></a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Account</div><a href="profile.html" class="nav-item active"><i class="fas fa-user"></i> Profile</a><a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a></div>
+      </nav>
+      <div class="sidebar-footer"><button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+    </aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+        <div><div class="topbar-title">Profile</div><div class="topbar-subtitle">Manage your account</div></div>
+        <div class="topbar-spacer"></div>
+        <div class="topbar-actions">
+          <button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon" id="theme-icon"></i></button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="dashboard-grid">
+          <!-- Profile Card -->
+          <div class="col-4">
+            <div class="chart-card" style="text-align:center;padding:36px;">
+              <div style="position:relative;display:inline-block;margin-bottom:20px;">
+                <div id="profile-avatar" style="width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:800;color:#fff;overflow:hidden;cursor:pointer;border:3px solid var(--primary);" onclick="document.getElementById('avatar-upload').click()">
+                  <span id="avatar-initials">U</span>
+                  <img id="avatar-img" src="" style="display:none;width:100%;height:100%;object-fit:cover;" />
+                </div>
+                <div style="position:absolute;bottom:0;right:0;width:28px;height:28px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid var(--bg-2);" onclick="document.getElementById('avatar-upload').click()">
+                  <i class="fas fa-camera" style="font-size:0.7rem;color:#fff;"></i>
+                </div>
+              </div>
+              <input type="file" id="avatar-upload" accept="image/*" style="display:none" onchange="uploadAvatar(event)" />
+              <h2 id="profile-name" style="color:var(--text);margin-bottom:4px;">Loading...</h2>
+              <p id="profile-email" style="color:var(--text-muted);font-size:0.875rem;margin-bottom:16px;"></p>
+              <div id="profile-level-badge" style="display:inline-flex;align-items:center;gap:6px;background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);padding:6px 14px;border-radius:50px;font-size:0.8rem;color:var(--primary-light);font-weight:700;margin-bottom:20px;"></div>
+              <div id="profile-stats" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;"></div>
+              <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border);">
+                <p style="font-size:0.75rem;color:var(--text-faint);">Member since</p>
+                <p id="join-date" style="font-size:0.875rem;color:var(--text-muted);font-weight:600;"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Edit Profile -->
+          <div class="col-8">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-edit" style="color:var(--primary)"></i> Edit Profile</h3></div>
+              <form id="profile-form" onsubmit="saveProfile(event)">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                  <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="pf-name" class="form-input" placeholder="Your full name" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="pf-email" class="form-input" placeholder="Email address" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Age</label>
+                    <input type="number" id="pf-age" class="form-input" min="13" max="99" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Recovery Goal</label>
+                    <select id="pf-goal" class="form-select">
+                      <option value="social">Social Media Addiction</option>
+                      <option value="gaming">Gaming Addiction</option>
+                      <option value="scrolling">Doom Scrolling</option>
+                      <option value="sleep">Sleep Improvement</option>
+                      <option value="focus">Focus & Productivity</option>
+                      <option value="anxiety">Screen Anxiety</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="grid-column:span 2;">
+                    <label class="form-label">Bio</label>
+                    <textarea id="pf-bio" class="form-textarea" placeholder="Tell us about your wellness journey..." style="min-height:80px;"></textarea>
+                  </div>
+                </div>
+                <div style="margin-top:8px;">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Change Password -->
+            <div class="chart-card" style="margin-top:24px;">
+              <div class="chart-card-header"><h3><i class="fas fa-lock" style="color:var(--secondary)"></i> Change Password</h3></div>
+              <form id="pwd-form" onsubmit="changePassword(event)">
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+                  <div class="form-group">
+                    <label class="form-label">Current Password</label>
+                    <input type="password" id="pf-current-pwd" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">New Password</label>
+                    <input type="password" id="pf-new-pwd" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Confirm New</label>
+                    <input type="password" id="pf-confirm-pwd" class="form-input" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-ghost btn-sm"><i class="fas fa-key"></i> Update Password</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Badges -->
+          <div class="col-12">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-trophy" style="color:var(--warning)"></i> Earned Badges</h3></div>
+              <div class="badge-grid" id="profile-badges"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!Auth.requireAuth()) return;
+      loadProfile();
+    });
+
+    function loadProfile() {
+      const user = Auth.getUser();
+      if (!user) return;
+      const g = Gamification.getProfile();
+      document.getElementById('profile-name').textContent = user.name || 'Anonymous';
+      document.getElementById('profile-email').textContent = user.email;
+      document.getElementById('avatar-initials').textContent = (user.name || user.email || 'U')[0].toUpperCase();
+      document.getElementById('profile-level-badge').innerHTML = `<i class="fas fa-star"></i> Level ${g.level} &nbsp;•&nbsp; <i class="fas fa-fire"></i> ${g.streak}-day streak`;
+      document.getElementById('join-date').textContent = user.joinDate ? new Date(user.joinDate).toLocaleDateString('en-US',{month:'long',year:'numeric'}) : 'Today';
+      document.getElementById('profile-stats').innerHTML = `
+        <div style="text-align:center;padding:10px;background:var(--surface);border-radius:var(--radius-sm);"><div style="font-size:1.3rem;font-weight:800;color:var(--text);">${g.xp}</div><div style="font-size:0.7rem;color:var(--text-muted);">Total XP</div></div>
+        <div style="text-align:center;padding:10px;background:var(--surface);border-radius:var(--radius-sm);"><div style="font-size:1.3rem;font-weight:800;color:var(--text);">${g.streak}</div><div style="font-size:0.7rem;color:var(--text-muted);">Streak</div></div>
+        <div style="text-align:center;padding:10px;background:var(--surface);border-radius:var(--radius-sm);"><div style="font-size:1.3rem;font-weight:800;color:var(--text);">${g.badges.length}</div><div style="font-size:0.7rem;color:var(--text-muted);">Badges</div></div>
+      `;
+      // Fill form
+      document.getElementById('pf-name').value = user.name || '';
+      document.getElementById('pf-email').value = user.email || '';
+      document.getElementById('pf-age').value = user.age || '';
+      document.getElementById('pf-goal').value = user.goal || 'social';
+      document.getElementById('pf-bio').value = user.bio || '';
+      // Avatar
+      if (user.avatar) {
+        document.getElementById('avatar-img').src = user.avatar;
+        document.getElementById('avatar-img').style.display = 'block';
+        document.getElementById('avatar-initials').style.display = 'none';
+      }
+      // Badges
+      const allBadges = [{id:'focus_master',name:'Focus Master',icon:'🎯'},{id:'detox_hero',name:'Detox Hero',icon:'🦸'},{id:'productivity',name:'Productivity Champ',icon:'🏆'},{id:'mind_guardian',name:'Mind Guardian',icon:'🧠'},{id:'recovery_expert',name:'Recovery Expert',icon:'⭐'}];
+      document.getElementById('profile-badges').innerHTML = allBadges.map(b => `
+        <div class="badge-item ${g.badges.includes(b.id) ? 'earned' : ''}">
+          <div class="badge-icon">${b.icon}</div>
+          <div class="badge-name">${b.name}</div>
+        </div>
+      `).join('');
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      const user = Auth.getUser();
+      user.name = document.getElementById('pf-name').value.trim();
+      user.email = document.getElementById('pf-email').value.trim();
+      user.age = document.getElementById('pf-age').value;
+      user.goal = document.getElementById('pf-goal').value;
+      user.bio = document.getElementById('pf-bio').value.trim();
+      const users = Store.get('users', []);
+      const idx = users.findIndex(u => u.id === user.id);
+      if (idx >= 0) users[idx] = user;
+      Store.set('users', users);
+      Store.set('user', user);
+      Toast.success('Profile updated! ✅');
+      loadProfile();
+    }
+
+    function changePassword(e) {
+      e.preventDefault();
+      const current = document.getElementById('pf-current-pwd').value;
+      const newPwd = document.getElementById('pf-new-pwd').value;
+      const confirm = document.getElementById('pf-confirm-pwd').value;
+      const user = Auth.getUser();
+      if (current !== user.password) { Toast.error('Current password is incorrect.'); return; }
+      if (newPwd.length < 6) { Toast.error('New password must be at least 6 characters.'); return; }
+      if (newPwd !== confirm) { Toast.error('Passwords do not match.'); return; }
+      user.password = newPwd;
+      const users = Store.get('users', []);
+      const idx = users.findIndex(u => u.id === user.id);
+      if (idx >= 0) users[idx] = user;
+      Store.set('users', users);
+      Store.set('user', user);
+      Toast.success('Password updated! 🔐');
+      document.getElementById('pwd-form').reset();
+    }
+
+    function uploadAvatar(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) { Toast.error('Image must be under 2MB.'); return; }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const url = ev.target.result;
+        const user = Auth.getUser();
+        user.avatar = url;
+        const users = Store.get('users', []);
+        const idx = users.findIndex(u => u.id === user.id);
+        if (idx >= 0) users[idx] = user;
+        Store.set('users', users);
+        Store.set('user', user);
+        document.getElementById('avatar-img').src = url;
+        document.getElementById('avatar-img').style.display = 'block';
+        document.getElementById('avatar-initials').style.display = 'none';
+        Toast.success('Avatar updated! 📸');
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>

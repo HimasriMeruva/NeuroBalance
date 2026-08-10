@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports – NeuroBalance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css"/><link rel="stylesheet" href="../css/animations.css"/><link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen"><div class="loader-content"><div class="loader-logo"><div class="loader-icon"><i class="fas fa-brain"></i></div><span>NeuroBalance</span></div><div class="loader-bar"><div class="loader-fill"></div></div></div></div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header"><a href="dashboard.html" class="nav-logo"><i class="fas fa-brain"></i><span>NeuroBalance</span></a><button class="sidebar-close" id="sidebar-close"><i class="fas fa-times"></i></button></div>
+      <div class="sidebar-user"><div class="user-avatar">U</div><div class="user-info"><strong class="sidebar-username">User</strong><small class="sidebar-email">user@example.com</small><div class="user-level"><i class="fas fa-star"></i> <span class="sidebar-level">Level 1</span></div></div></div>
+      <nav class="sidebar-nav">
+        <div class="nav-section"><div class="nav-section-label">Main</div><a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a><a href="assessment.html" class="nav-item"><i class="fas fa-clipboard-check"></i> Assessment</a><a href="analytics.html" class="nav-item"><i class="fas fa-chart-bar"></i> Analytics</a></div>
+        <div class="nav-section"><div class="nav-section-label">Recovery</div><a href="recovery.html" class="nav-item"><i class="fas fa-route"></i> Recovery Plan</a><a href="focus.html" class="nav-item"><i class="fas fa-bullseye"></i> Focus Mode</a><a href="journal.html" class="nav-item"><i class="fas fa-book-open"></i> Journal</a><a href="mood.html" class="nav-item"><i class="fas fa-smile"></i> Mood Tracker</a></div>
+        <div class="nav-section"><div class="nav-section">
+          <div class="nav-section-label">Brain Training</div>
+          <a href="neurogames.html" class="nav-item"><i class="fas fa-gamepad"></i> NeuroGames <span class="nav-badge" style="background:linear-gradient(135deg,#6366F1,#06B6D4);font-size:0.55rem;padding:2px 5px;">NEW</span></a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Wellness</div><a href="reports.html" class="nav-item active"><i class="fas fa-file-alt"></i> Reports</a><a href="emergency.html" class="nav-item"><i class="fas fa-heartbeat"></i> Emergency Center</a></div>
+        <div class="nav-section"><div class="nav-section-label">AI Vision</div>
+        <a href="visionfit.html" class="nav-item"><i class="fas fa-eye"></i> Vision AI Fitness <span style="font-size:0.55rem;background:linear-gradient(135deg,#6366F1,#10B981);color:#fff;padding:2px 5px;border-radius:4px;margin-left:4px;">NEW</span></a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Account</div><a href="profile.html" class="nav-item"><i class="fas fa-user"></i> Profile</a><a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a></div>
+      </nav>
+      <div class="sidebar-footer"><button class="nav-item w-full" onclick="Auth.logout()" style="border:none;background:none;cursor:pointer;color:var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+    </aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <button class="topbar-menu-btn" id="topbar-menu-btn"><i class="fas fa-bars"></i></button>
+        <div><div class="topbar-title">Reports</div><div class="topbar-subtitle">Weekly & monthly wellness summaries</div></div>
+        <div class="topbar-spacer"></div>
+        <div class="topbar-actions">
+          <button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon" id="theme-icon"></i></button>
+          <button class="btn btn-primary btn-sm" onclick="downloadReport()"><i class="fas fa-download"></i> Export PDF</button>
+        </div>
+      </header>
+
+      <div class="page-content" id="report-content">
+        <!-- Report Header -->
+        <div class="glass" style="padding:28px;border-radius:var(--radius);margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+          <div>
+            <h2 style="color:var(--text);margin-bottom:4px;">Weekly Wellness Report</h2>
+            <div style="font-size:0.875rem;color:var(--text-muted);" id="report-period"></div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-ghost btn-sm active-report-btn" id="btn-weekly" onclick="loadReport('weekly')">Weekly</button>
+            <button class="btn btn-ghost btn-sm" id="btn-monthly" onclick="loadReport('monthly')">Monthly</button>
+          </div>
+        </div>
+
+        <!-- Score Overview -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;" id="report-score-cards"></div>
+
+        <div class="dashboard-grid">
+          <!-- Main Chart -->
+          <div class="col-8">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-chart-line" style="color:var(--primary)"></i> Recovery Progress</h3></div>
+              <canvas id="report-chart" height="200"></canvas>
+            </div>
+          </div>
+          <!-- Highlights -->
+          <div class="col-4">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-star" style="color:var(--warning)"></i> Highlights</h3></div>
+              <div id="report-highlights"></div>
+            </div>
+          </div>
+          <!-- Habit Performance -->
+          <div class="col-6">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-check-double" style="color:var(--accent)"></i> Habit Performance</h3></div>
+              <canvas id="habit-chart" height="200"></canvas>
+            </div>
+          </div>
+          <!-- Recommendations -->
+          <div class="col-6">
+            <div class="chart-card">
+              <div class="chart-card-header"><h3><i class="fas fa-robot" style="color:var(--primary)"></i> AI Recommendations</h3></div>
+              <div id="ai-recommendations"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+<script src="../js/animations.js"></script>
+  <script src="../js/reports.js"></script>
+</body>
+</html>
